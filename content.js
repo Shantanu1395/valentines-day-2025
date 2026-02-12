@@ -2,7 +2,6 @@
 // GUNJANFLIX CONFIGURATION
 // ============================================
 // Edit this file to customize your Valentine's website
-// Just update the text, add your photo/video paths, and you're done!
 // IMPORTANT: Use hyphens instead of spaces in filenames (e.g. "my-photo.jpg" not "my photo.jpg")
 
 const CONFIG = {
@@ -10,7 +9,7 @@ const CONFIG = {
   partnerName: "Gunjan",
   yourName: "Shanu",
   tagline: "A love story worth streaming",
-  accentColor: "#E50914", // Netflix red - feel free to change
+  accentColor: "#E50914",
   finalMessage: "Every moment with you deserves an entire season ❤️"
 };
 
@@ -76,34 +75,36 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Chemistry",
-          description: "Our chemistry is like a Netflix series, we just can't get enough of each other",
-          media: "photos/diwali-moment-1.jpg",
-          type: "photo",
-          date: "October 2023",
-          tags: ["Romance", "Night"],
-          match: "98%"
-        },
-        {
           title: "Sleepy Nights",
-          description: "Your sleepy smile over hazy dreams - my favorite view",
+          description: "Those cozy evenings when we drifted off mid-movie",
           media: "videos/sleepy-nights.mov",
           type: "video",
-          date: "October 2023",
-          tags: ["Romance", "Night"],
-          match: "98%"
+          date: "Every Night",
+          tags: ["Cozy", "Love"],
+          match: "100%"
         },
         {
-          title: "Endless Fights",
-          description: "Fighting with you is very annoying but I love the fact that we can fight and make up and then fight again",
-          media: "photos/endless-fights.jpg",
-          type: "photo",
-          date: "October 2023",
-          tags: ["Romance", "Night"],
-          match: "98%"
+          title: "Chocolate Surprise",
+          description: "Because you deserve sweetness every single day",
+          media: "videos/choclate-1.mov",
+          type: "video",
+          date: "December 2024",
+          tags: ["Sweet", "Surprise"],
+          match: "100%"
+        },
+        {
+          title: "Chocolate Craving",
+          description: "The way your eyes light up for chocolate — unforgettable",
+          media: "videos/choclate-2.mov",
+          type: "video",
+          date: "January 2025",
+          tags: ["Sweet", "Funny"],
+          match: "100%"
         }
       ]
     },
+
+    // ============================================
     {
       name: "Our Adventures 🌍",
       items: [
@@ -113,7 +114,7 @@ const CONTENT = {
           media: "photos/Mountain-Escape.jpg",
           type: "photo",
           date: "July 2023",
-          tags: ["Adventure", "Mountains", "Travel"],
+          tags: ["Adventure", "Mountains"],
           match: "100%"
         },
         {
@@ -133,9 +134,119 @@ const CONTENT = {
           date: "September 2023",
           tags: ["Travel", "Emotional"],
           match: "100%"
+        },
+        {
+          title: "Into the Wild",
+          description: "Our first trek together — sore feet, happy hearts",
+          media: "photos/adventures-1.jpg",
+          type: "photo",
+          date: "October 2023",
+          tags: ["Adventure", "Travel"],
+          match: "100%"
+        },
+        {
+          title: "Uncharted Roads",
+          description: "No map, no plan, just us and the open road",
+          media: "photos/adventures-2.jpg",
+          type: "photo",
+          date: "October 2023",
+          tags: ["Adventure", "Travel"],
+          match: "99%"
+        },
+        {
+          title: "Skyline Views",
+          description: "The world looked so small from up there — but you felt so close",
+          media: "photos/adventures-3.jpg",
+          type: "photo",
+          date: "October 2023",
+          tags: ["Adventure", "Mountains"],
+          match: "100%"
+        },
+        {
+          title: "Chasing Thrills",
+          description: "That rush of adrenaline is better when shared with you",
+          media: "videos/adventures-4.mov",
+          type: "video",
+          date: "October 2023",
+          tags: ["Adventure", "Fun"],
+          match: "100%"
+        },
+        {
+          title: "Sunset Drive",
+          description: "Golden hour on the highway, your hand in mine",
+          media: "videos/adventures-5.mov",
+          type: "video",
+          date: "December 2024",
+          tags: ["Adventure", "Travel"],
+          match: "100%"
+        },
+        {
+          title: "Trail Blazers",
+          description: "We didn't find the trail — we made our own",
+          media: "photos/adventures-6.jpg",
+          type: "photo",
+          date: "August 2025",
+          tags: ["Adventure", "Hiking"],
+          match: "100%"
+        },
+        {
+          title: "Paradise Found",
+          description: "Turns out paradise was wherever you were standing",
+          media: "photos/adventures-7.jpg",
+          type: "photo",
+          date: "August 2025",
+          tags: ["Adventure", "Travel"],
+          match: "100%"
+        },
+        {
+          title: "Summit Together",
+          description: "We made it to the top — and the view was worth every step",
+          media: "photos/adventures-8.jpg",
+          type: "photo",
+          date: "August 2025",
+          tags: ["Adventure", "Mountains"],
+          match: "100%"
+        },
+        {
+          title: "Adventure Reel",
+          description: "A montage of our wildest moments together",
+          media: "videos/adventures-9.mov",
+          type: "video",
+          date: "August 2025",
+          tags: ["Adventure", "Montage"],
+          match: "100%"
+        },
+        {
+          title: "Wanderlust",
+          description: "Every trip with you feels like a honeymoon",
+          media: "photos/adventures-10.jpg",
+          type: "photo",
+          date: "February 2026",
+          tags: ["Adventure", "Travel"],
+          match: "100%"
+        },
+        {
+          title: "Journey Highlights",
+          description: "The best moments from our favourite trip, replayed",
+          media: "videos/adventures-11.mov",
+          type: "video",
+          date: "December 2024",
+          tags: ["Adventure", "Travel"],
+          match: "100%"
+        },
+        {
+          title: "Exploring Together",
+          description: "New places, same butterflies — always with you",
+          media: "videos/adventures-12.mp4",
+          type: "video",
+          date: "January 2025",
+          tags: ["Adventure", "Explore"],
+          match: "100%"
         }
       ]
     },
+
+    // ============================================
     {
       name: "Date Nights 🕯️",
       items: [
@@ -147,9 +258,38 @@ const CONTENT = {
           date: "January 2024",
           tags: ["Romantic", "Food", "Date"],
           match: "100%"
+        },
+        {
+          title: "Dressed Up For You",
+          description: "You looked so stunning, I almost forgot how to speak",
+          media: "photos/date-night-1.jpg",
+          type: "photo",
+          date: "September 2025",
+          tags: ["Romantic", "Date"],
+          match: "100%"
+        },
+        {
+          title: "Our Favourite Table",
+          description: "Same restaurant, same corner, same magic every time",
+          media: "photos/date-night-2.jpg",
+          type: "photo",
+          date: "February 2026",
+          tags: ["Date", "Food"],
+          match: "100%"
+        },
+        {
+          title: "Late Night Walks",
+          description: "Nowhere to be, just you and me under the streetlights",
+          media: "photos/date-night-3.jpg",
+          type: "photo",
+          date: "February 2026",
+          tags: ["Romantic", "Night"],
+          match: "100%"
         }
       ]
     },
+
+    // ============================================
     {
       name: "Reasons I Love You 💖",
       items: [
@@ -161,16 +301,316 @@ const CONTENT = {
           date: "Always",
           tags: ["Love", "Joy"],
           match: "100%"
+        },
+        {
+          title: "Your Warmth",
+          description: "The way you make everyone feel at home — including me",
+          media: "photos/reasons-i-love-you-1.jpg",
+          type: "photo",
+          date: "Always",
+          tags: ["Love", "Warmth"],
+          match: "100%"
+        },
+        {
+          title: "Your Courage",
+          description: "How you face the world head-on inspires me every day",
+          media: "photos/reasons-i-love-you-2.jpg",
+          type: "photo",
+          date: "Always",
+          tags: ["Love", "Admiration"],
+          match: "100%"
+        },
+        {
+          title: "Your Heart",
+          description: "So big, so kind, so full of love — I'm lucky it chose me",
+          media: "photos/reasons-i-love-you-3.jpg",
+          type: "photo",
+          date: "Always",
+          tags: ["Love", "Kind"],
+          match: "100%"
+        },
+        {
+          title: "Your Eyes",
+          description: "I see my whole future in them every time you look at me",
+          media: "photos/reasons-i-love-you-4.jpg",
+          type: "photo",
+          date: "Forever",
+          tags: ["Love", "Romantic"],
+          match: "100%"
         }
       ]
     },
+
+    // ============================================
+    {
+      name: "Our Moments ✨",
+      items: [
+        {
+          title: "Golden Hour",
+          description: "The light hit your face and time stood still",
+          media: "photos/moments-1.jpg",
+          type: "photo",
+          date: "August 2025",
+          tags: ["Moments", "Beautiful"],
+          match: "100%"
+        },
+        {
+          title: "Lazy Sunday",
+          description: "No plans, no rush — just us and the morning light",
+          media: "photos/moments-2.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Moments", "Cozy"],
+          match: "100%"
+        },
+        {
+          title: "Caught Mid-Laugh",
+          description: "My favourite sound captured in a single frame",
+          media: "photos/moments-3.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Moments", "Joy"],
+          match: "100%"
+        },
+        {
+          title: "The Little Things",
+          description: "It's always the small moments that mean the most",
+          media: "photos/moments-4.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Moments", "Love"],
+          match: "100%"
+        },
+        {
+          title: "Perfectly Imperfect",
+          description: "Messy hair, real smiles — this is us",
+          media: "photos/moments-5.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Moments", "Real"],
+          match: "100%"
+        },
+        {
+          title: "A Quiet Moment",
+          description: "Sometimes we don't need words — just being together is enough",
+          media: "photos/moments-6.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Moments", "Peace"],
+          match: "100%"
+        },
+        {
+          title: "Everyday Magic",
+          description: "You turn ordinary days into my favourite memories",
+          media: "photos/moments-7.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Moments", "Love"],
+          match: "100%"
+        }
+      ]
+    },
+
+    // ============================================
+    {
+      name: "Friends & Family 👨‍👩‍👧‍👦",
+      items: [
+        {
+          title: "Our Crew",
+          description: "The people who make our story even richer",
+          media: "photos/family-and-friends-1.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Friends", "Family"],
+          match: "100%"
+        },
+        {
+          title: "Squad Goals",
+          description: "Laughing louder when we're all together",
+          media: "photos/family-and-friends-2.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Friends", "Fun"],
+          match: "100%"
+        },
+        {
+          title: "Family Ties",
+          description: "Where we come from, and where we're going — together",
+          media: "photos/family-and-friends-3.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Family", "Love"],
+          match: "100%"
+        },
+        {
+          title: "Group Hug",
+          description: "Some friendships are forever — ours is proof",
+          media: "photos/family-and-friends-4.jpg",
+          type: "photo",
+          date: "August 2025",
+          tags: ["Friends", "Group"],
+          match: "100%"
+        },
+        {
+          title: "Celebration Time",
+          description: "Every milestone is sweeter with the people we love",
+          media: "photos/family-and-friends-5.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Family", "Celebration"],
+          match: "100%"
+        },
+        {
+          title: "Game Night",
+          description: "We always team up — and we always win",
+          media: "photos/family-and-friends-6.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Friends", "Fun"],
+          match: "100%"
+        },
+        {
+          title: "Sunday Brunch",
+          description: "Good food, great people, the best conversations",
+          media: "photos/family-and-friends-7.jpg",
+          type: "photo",
+          date: "November 2025",
+          tags: ["Family", "Food"],
+          match: "100%"
+        },
+        {
+          title: "All Together",
+          description: "A room full of love and a heart full of gratitude",
+          media: "photos/family-and-friends-8.jpg",
+          type: "photo",
+          date: "November 2025",
+          tags: ["Family", "Friends"],
+          match: "100%"
+        },
+        {
+          title: "Cheers To Us",
+          description: "To the friends who became family along the way",
+          media: "photos/family-and-friends-9.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Friends", "Celebration"],
+          match: "100%"
+        },
+        {
+          title: "Weekend Vibes",
+          description: "The best weekends are the ones spent with our favourites",
+          media: "photos/family-and-friends-10.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Friends", "Weekend"],
+          match: "100%"
+        }
+      ]
+    },
+
+    // ============================================
+    {
+      name: "Candid Moments 📸",
+      items: [
+        {
+          title: "Unposed & Perfect",
+          description: "No filter needed — you're beautiful just being you",
+          media: "photos/candid-moments-1.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Candid", "Natural"],
+          match: "100%"
+        },
+        {
+          title: "Caught You Looking",
+          description: "That glance when you thought I wasn't watching",
+          media: "photos/candid-moments-2.jpg",
+          type: "photo",
+          date: "December 2025",
+          tags: ["Candid", "Romantic"],
+          match: "100%"
+        },
+        {
+          title: "Lost In Thought",
+          description: "I wonder what you were thinking — probably about food",
+          media: "photos/candid-moments-3.jpg",
+          type: "photo",
+          date: "November 2025",
+          tags: ["Candid", "Funny"],
+          match: "100%"
+        },
+        {
+          title: "Real & Raw",
+          description: "The unscripted moments are always the best ones",
+          media: "photos/candid-moments-4.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Candid", "Real"],
+          match: "100%"
+        }
+      ]
+    },
+
+    // ============================================
+    {
+      name: "Festivals & Celebrations 🎉",
+      items: [
+        {
+          title: "Lights & Love",
+          description: "Every festival shines brighter because you're beside me",
+          media: "photos/festivals-1.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Festival", "Celebration"],
+          match: "100%"
+        },
+        {
+          title: "Festive Glow",
+          description: "Dressed in traditions, wrapped in each other",
+          media: "photos/festivals-2.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Festival", "Traditional"],
+          match: "100%"
+        },
+        {
+          title: "Colours of Joy",
+          description: "Life is colourful when you celebrate it together",
+          media: "photos/festivals-3.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Festival", "Joy"],
+          match: "100%"
+        },
+        {
+          title: "Together in Every Season",
+          description: "No matter the festival, you're my constant celebration",
+          media: "photos/festivals-4.jpg",
+          type: "photo",
+          date: "2025",
+          tags: ["Festival", "Love"],
+          match: "100%"
+        },
+        {
+          title: "Festival Nights",
+          description: "Sparklers in hand, stars in your eyes — pure magic",
+          media: "photos/festivals-9.jpg",
+          type: "photo",
+          date: "October 2025",
+          tags: ["Festival", "Night"],
+          match: "100%"
+        }
+      ]
+    },
+
+    // ============================================
     {
       name: "Coming Soon: Forever With You 💍",
       items: [
         {
           title: "A Letter For You",
           description: "Click to read...",
-          media: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&q=80",
+          media: "photos/moments-1.jpg",
           type: "photo",
           date: "Valentine's Day 2026",
           tags: ["Special", "Love Letter"],
@@ -194,7 +634,7 @@ You're the person I want to share every sunrise and sunset with. The one whose h
 
 Every moment with you is a scene I want to replay forever. Every laugh, every conversation, every shared silence.
 
-This isn't just a Valentine's gift — it's a reminder that you're my favorite person, my best friend, my adventure partner, and my home.
+This isn't just a Valentine's gift — it's a reminder that you're my favourite person, my best friend, my adventure partner, and my home.
 
 I love you more than all the movies, shows, and memories we could ever stream.
 

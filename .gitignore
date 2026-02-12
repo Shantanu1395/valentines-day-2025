@@ -1,0 +1,15 @@
+# Photos and Videos (personal content)
+photos/
+videos/
+
+# Backup originals
+photos/originals/
+photos/new-content/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
