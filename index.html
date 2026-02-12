@@ -11,6 +11,11 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
         body {
             font-family: 'Helvetica Neue', Arial, sans-serif;
             background-color: #141414;
@@ -173,8 +178,21 @@
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
             list-style: none;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            white-space: nowrap;
+            max-width: 70vw;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links li {
+            flex-shrink: 0;
         }
 
         .nav-links a {
@@ -182,10 +200,15 @@
             text-decoration: none;
             font-size: 0.95rem;
             transition: color 0.3s ease;
+            cursor: pointer;
         }
 
         .nav-links a:hover {
-            color: #b3b3b3;
+            color: #fff;
+        }
+
+        .nav-links a:active {
+            color: #E50914;
         }
 
         /* Hero Banner */
@@ -578,7 +601,7 @@
             height: 100vh;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             z-index: 2000;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
             padding: 2rem;
             overflow-y: auto;
@@ -599,6 +622,7 @@
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             animation: slideUp 0.5s ease;
             position: relative;
+            margin: auto;
         }
 
         .letter-close {
@@ -732,12 +756,7 @@
         <!-- Navbar -->
         <nav class="navbar" id="navbar">
             <div class="nav-logo" id="nav-logo"></div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#our-story">Our Story</a></li>
-                <li><a href="#memories">Memories</a></li>
-                <li><a href="#favorites">My Favorites</a></li>
-            </ul>
+            <ul class="nav-links" id="nav-links"></ul>
         </nav>
 
         <!-- Hero Banner -->
@@ -881,13 +900,42 @@
             document.getElementById('hero-title').textContent = CONTENT.hero.title;
             document.getElementById('hero-description').textContent = CONTENT.hero.description;
 
+            // Build dynamic nav links
+            const navLinks = document.getElementById('nav-links');
+            navLinks.innerHTML = '';
+            const homeLi = document.createElement('li');
+            const homeA = document.createElement('a');
+            homeA.href = '#hero';
+            homeA.textContent = 'Home';
+            homeA.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+            });
+            homeLi.appendChild(homeA);
+            navLinks.appendChild(homeLi);
+
             // Content categories
             const contentSection = document.getElementById('content-section');
             contentSection.innerHTML = '';
 
-            CONTENT.categories.forEach(category => {
+            CONTENT.categories.forEach((category, index) => {
+                const categoryId = 'category-' + index;
                 const categoryDiv = document.createElement('div');
                 categoryDiv.className = 'category';
+                categoryDiv.id = categoryId;
+
+                // Add nav link for this category
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + categoryId;
+                // Strip emoji for cleaner nav label
+                a.textContent = category.name.replace(/[\u{1F000}-\u{1FFFF}]|[\u{2600}-\u{27BF}]|[\u{FE00}-\u{FEFF}]|[\u{1F900}-\u{1F9FF}]|[\u{200D}]|[\u{20E3}]|[\u{FE0F}]/gu, '').trim();
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById(categoryId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                li.appendChild(a);
+                navLinks.appendChild(li);
 
                 const title = document.createElement('h2');
                 title.className = 'category-title';
