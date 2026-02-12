@@ -195,9 +195,17 @@
             display: flex;
             align-items: center;
             padding: 0 3rem;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
         }
 
         .hero::before {
@@ -209,12 +217,13 @@
             height: 100%;
             background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 50%, rgba(0,0,0,0.8) 100%),
                         linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            z-index: 1;
         }
 
         .hero-content {
             position: relative;
             max-width: 600px;
-            z-index: 1;
+            z-index: 2;
         }
 
         .hero-badge {
@@ -317,17 +326,24 @@
         .card {
             min-width: 300px;
             height: 170px;
-            background-size: cover;
-            background-position: center;
             border-radius: 6px;
             cursor: pointer;
             position: relative;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             overflow: hidden;
+            flex-shrink: 0;
+            background: #222;
         }
 
-        .card::before {
-            content: '';
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .card-overlay {
             position: absolute;
             top: 0;
             left: 0;
@@ -336,6 +352,7 @@
             background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
             opacity: 0;
             transition: opacity 0.3s ease;
+            pointer-events: none;
         }
 
         .card:hover {
@@ -344,7 +361,7 @@
             z-index: 10;
         }
 
-        .card:hover::before {
+        .card:hover .card-overlay {
             opacity: 1;
         }
 
@@ -356,6 +373,7 @@
             opacity: 0;
             transition: opacity 0.3s ease;
             width: 100%;
+            z-index: 2;
         }
 
         .card:hover .card-info {
@@ -372,6 +390,29 @@
             color: #46d369;
             font-weight: 600;
             font-size: 0.9rem;
+        }
+
+        .card-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            opacity: 0.8;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .card:hover .card-play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
         }
 
         .scroll-arrow {
@@ -701,6 +742,7 @@
 
         <!-- Hero Banner -->
         <div class="hero" id="hero">
+            <img id="hero-bg-img" class="hero-bg-img" src="" alt="Hero">
             <div class="hero-content">
                 <div class="hero-badge" id="hero-badge"></div>
                 <h1 class="hero-title" id="hero-title"></h1>
@@ -724,7 +766,12 @@
     <div id="detail-modal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeDetail()">×</button>
-            <img id="modal-media" class="modal-media" src="" alt="">
+            <img id="modal-image" class="modal-media" src="" alt="" style="display: none;">
+            <video id="modal-video" class="modal-media" controls style="display: none;">
+                <source src="" type="video/mp4">
+                <source src="" type="video/quicktime">
+                Your browser does not support the video tag.
+            </video>
             <div class="modal-info">
                 <div class="modal-header">
                     <span class="modal-match" id="modal-match"></span>
@@ -797,7 +844,9 @@
                 avatar.className = 'profile-avatar';
                 
                 if (profile.image) {
-                    avatar.style.backgroundImage = `url(${profile.image})`;
+                    // URL-encode the path to handle spaces in filenames
+                    const encodedImagePath = encodeURI(profile.image);
+                    avatar.style.backgroundImage = `url(${encodedImagePath})`;
                     avatar.style.backgroundSize = 'cover';
                     avatar.style.backgroundPosition = 'center';
                 } else {
@@ -826,9 +875,8 @@
             // Navbar logo
             document.getElementById('nav-logo').textContent = CONFIG.siteName;
 
-            // Hero section
-            const hero = document.getElementById('hero');
-            hero.style.backgroundImage = `url(${CONTENT.hero.media})`;
+            // Hero section - use <img> tag for reliable image loading
+            document.getElementById('hero-bg-img').src = CONTENT.hero.media;
             document.getElementById('hero-badge').textContent = CONTENT.hero.badge;
             document.getElementById('hero-title').textContent = CONTENT.hero.title;
             document.getElementById('hero-description').textContent = CONTENT.hero.description;
@@ -859,7 +907,6 @@
                 category.items.forEach(item => {
                     const card = document.createElement('div');
                     card.className = 'card';
-                    card.style.backgroundImage = `url(${item.media})`;
                     card.onclick = () => {
                         if (item.isLetter) {
                             openLetter();
@@ -867,6 +914,37 @@
                             openDetail(item);
                         }
                     };
+
+                    // Use <img> tag - handles EXIF orientation, all formats, lazy loading
+                    const img = document.createElement('img');
+                    img.className = 'card-img';
+                    img.loading = 'lazy';
+                    img.alt = item.title;
+
+                    if (item.thumbnail) {
+                        // Use explicit thumbnail if provided
+                        img.src = item.thumbnail;
+                    } else if (item.type === 'video') {
+                        // Auto-generate thumbnail from video
+                        generateVideoThumbnail(item.media, img);
+                    } else {
+                        // Use the photo directly
+                        img.src = item.media;
+                    }
+                    card.appendChild(img);
+
+                    // Overlay for hover gradient
+                    const overlay = document.createElement('div');
+                    overlay.className = 'card-overlay';
+                    card.appendChild(overlay);
+
+                    // Add play icon for videos
+                    if (item.type === 'video') {
+                        const playIcon = document.createElement('div');
+                        playIcon.className = 'card-play-icon';
+                        playIcon.textContent = '▶';
+                        card.appendChild(playIcon);
+                    }
 
                     const info = document.createElement('div');
                     info.className = 'card-info';
@@ -903,11 +981,77 @@
         }
 
         // ============================================
+        // AUTO VIDEO THUMBNAIL GENERATOR
+        // ============================================
+        // Captures a frame from the video and sets it as the img src
+        // No manual thumbnail creation needed - just add your video!
+        function generateVideoThumbnail(videoSrc, imgElement) {
+            const video = document.createElement('video');
+            video.crossOrigin = 'anonymous';
+            video.muted = true;
+            video.preload = 'metadata';
+            video.src = videoSrc;
+
+            video.addEventListener('loadedmetadata', () => {
+                // Seek to a random point in the first half of the video
+                const randomTime = Math.random() * (video.duration * 0.5);
+                video.currentTime = Math.max(0.5, randomTime); // at least 0.5s in
+            });
+
+            video.addEventListener('seeked', () => {
+                // Draw the frame to a canvas
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                // Convert canvas to image and set on the img element
+                try {
+                    imgElement.src = canvas.toDataURL('image/jpeg', 0.8);
+                } catch (e) {
+                    // Fallback: show a gradient placeholder
+                    imgElement.style.display = 'none';
+                    imgElement.parentElement.style.background = 'linear-gradient(135deg, #E50914, #831010)';
+                }
+
+                // Clean up
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            });
+
+            video.addEventListener('error', () => {
+                // Fallback: show a styled placeholder
+                imgElement.style.display = 'none';
+                imgElement.parentElement.style.background = 'linear-gradient(135deg, #E50914, #831010)';
+            });
+        }
+
+        // ============================================
         // DETAIL MODAL
         // ============================================
         function openDetail(item) {
             const modal = document.getElementById('detail-modal');
-            document.getElementById('modal-media').src = item.media;
+            const modalImage = document.getElementById('modal-image');
+            const modalVideo = document.getElementById('modal-video');
+            
+            // Show image or video based on type
+            if (item.type === 'video') {
+                modalImage.style.display = 'none';
+                modalVideo.style.display = 'block';
+                const sources = modalVideo.querySelectorAll('source');
+                // URL-encode the media path to handle spaces
+                const encodedMediaPath = encodeURI(item.media);
+                sources.forEach(source => source.src = encodedMediaPath);
+                modalVideo.load();
+            } else {
+                modalVideo.style.display = 'none';
+                modalImage.style.display = 'block';
+                // URL-encode the media path to handle spaces
+                modalImage.src = encodeURI(item.media);
+            }
+            
             document.getElementById('modal-match').textContent = `${item.match || '100%'} Match`;
             document.getElementById('modal-date').textContent = item.date || '';
             document.getElementById('modal-title').textContent = item.title;
@@ -929,6 +1073,8 @@
         }
 
         function closeDetail() {
+            const modalVideo = document.getElementById('modal-video');
+            modalVideo.pause();
             document.getElementById('detail-modal').classList.remove('active');
             document.body.style.overflow = 'auto';
         }
