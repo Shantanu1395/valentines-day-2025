@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetFlix - A Love Story Worth Streaming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #141414;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           SPLASH SCREEN
+           ============================================ */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeOut 0.5s ease 2.5s forwards;
+        }
+
+        .splash-logo {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #E50914;
+            animation: scaleIn 1s ease-out;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* ============================================
+           PROFILE SELECT SCREEN
+           ============================================ */
+        #profile-screen {
+            display: none;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #profile-screen.active {
+            display: flex;
+        }
+
+        .profile-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .profiles-container {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-card {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+            border: 3px solid transparent;
+            transition: border-color 0.3s ease;
+            object-fit: cover;
+            background: linear-gradient(135deg, #E50914, #831010);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+        }
+
+        .profile-card:hover .profile-avatar {
+            border-color: #fff;
+        }
+
+        .profile-name {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #808080;
+            transition: color 0.3s ease;
+        }
+
+        .profile-card:hover .profile-name {
+            color: #fff;
+        }
+
+        /* ============================================
+           MAIN BROWSE SCREEN
+           ============================================ */
+        #main-screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #main-screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+            z-index: 100;
+            transition: background 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: #141414;
+        }
+
+        .nav-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #E50914;
+            cursor: pointer;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e5e5e5;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #b3b3b3;
+        }
+
+        /* Hero Banner */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 0 3rem;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 50%, rgba(0,0,0,0.8) 100%),
+                        linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #E50914;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border-radius: 3px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: #e5e5e5;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-play {
+            background: #fff;
+            color: #000;
+        }
+
+        .btn-play:hover {
+            background: rgba(255,255,255,0.8);
+        }
+
+        .btn-info {
+            background: rgba(109,109,110,0.7);
+            color: #fff;
+        }
+
+        .btn-info:hover {
+            background: rgba(109,109,110,0.5);
+        }
+
+        /* Content Rows */
+        .content-section {
+            padding: 0 3rem 3rem;
+            margin-top: -120px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .category {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .cards-wrapper {
+            position: relative;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 1rem;
+            scrollbar-width: none;
+        }
+
+        .cards-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            min-width: 300px;
+            height: 170px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            width: 100%;
+        }
+
+        .card:hover .card-info {
+            opacity: 1;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-match {
+            color: #46d369;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .scroll-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.3s ease;
+        }
+
+        .cards-wrapper:hover .scroll-arrow {
+            display: flex;
+        }
+
+        .scroll-arrow:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .scroll-arrow-left {
+            left: 0;
+        }
+
+        .scroll-arrow-right {
+            right: 0;
+        }
+
+        /* ============================================
+           DETAIL MODAL
+           ============================================ */
+        #detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        #detail-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #181818;
+            border-radius: 8px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #181818;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #333;
+        }
+
+        .modal-media {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .modal-info {
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-match {
+            color: #46d369;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .modal-date {
+            color: #808080;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e5e5e5;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #e5e5e5;
+        }
+
+        /* ============================================
+           LOVE LETTER SCREEN
+           ============================================ */
+        #letter-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #letter-screen.active {
+            display: flex;
+        }
+
+        .letter-container {
+            background: #fff;
+            color: #333;
+            padding: 3rem;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.5s ease;
+            position: relative;
+        }
+
+        .letter-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: transparent;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .letter-close:hover {
+            color: #E50914;
+        }
+
+        .letter-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #E50914;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .letter-message {
+            font-size: 1.1rem;
+            line-height: 2;
+            white-space: pre-line;
+            color: #333;
+            font-family: 'Georgia', serif;
+        }
+
+        .letter-hearts {
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 2rem;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                height: 60vh;
+                padding: 0 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .content-section {
+                padding: 0 1.5rem 2rem;
+                margin-top: -80px;
+            }
+
+            .card {
+                min-width: 200px;
+                height: 120px;
+            }
+
+            .profile-title {
+                font-size: 2rem;
+            }
+
+            .profiles-container {
+                gap: 2rem;
+            }
+
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .splash-logo {
+                font-size: 2.5rem;
+            }
+
+            .letter-container {
+                padding: 2rem;
+            }
+
+            .letter-title {
+                font-size: 1.8rem;
+            }
+
+            .letter-message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-logo">GUNJANFLIX</div>
+    </div>
+
+    <!-- Profile Selection Screen -->
+    <div id="profile-screen">
+        <h1 class="profile-title">Who's watching?</h1>
+        <div class="profiles-container" id="profiles-container"></div>
+    </div>
+
+    <!-- Main Browse Screen -->
+    <div id="main-screen">
+        <!-- Navbar -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-logo" id="nav-logo"></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#our-story">Our Story</a></li>
+                <li><a href="#memories">Memories</a></li>
+                <li><a href="#favorites">My Favorites</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Banner -->
+        <div class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-badge" id="hero-badge"></div>
+                <h1 class="hero-title" id="hero-title"></h1>
+                <p class="hero-description" id="hero-description"></p>
+                <div class="hero-buttons">
+                    <button class="btn btn-play" onclick="openDetail(CONTENT.hero)">
+                        ▶ Play
+                    </button>
+                    <button class="btn btn-info" onclick="openDetail(CONTENT.hero)">
+                        ℹ More Info
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Rows -->
+        <div class="content-section" id="content-section"></div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDetail()">×</button>
+            <img id="modal-media" class="modal-media" src="" alt="">
+            <div class="modal-info">
+                <div class="modal-header">
+                    <span class="modal-match" id="modal-match"></span>
+                    <span class="modal-date" id="modal-date"></span>
+                </div>
+                <h2 class="modal-title" id="modal-title"></h2>
+                <p class="modal-description" id="modal-description"></p>
+                <div class="modal-tags" id="modal-tags"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Letter Screen -->
+    <div id="letter-screen">
+        <div class="letter-container">
+            <button class="letter-close" onclick="closeLetter()">×</button>
+            <h1 class="letter-title" id="letter-title"></h1>
+            <div class="letter-message" id="letter-message"></div>
+            <div class="letter-hearts">❤️ 💕 ❤️</div>
+        </div>
+    </div>
+
+    <!-- Load configuration -->
+    <script src="content.js"></script>
+
+    <!-- Main JavaScript -->
+    <script>
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Show profile screen after splash
+            setTimeout(() => {
+                document.getElementById('profile-screen').classList.add('active');
+            }, 3000);
+
+            // Update splash logo with site name
+            document.querySelector('.splash-logo').textContent = CONFIG.siteName.toUpperCase();
+
+            // Build profile selection
+            buildProfiles();
+
+            // Build main content (hidden initially)
+            buildMainContent();
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+
+        // ============================================
+        // PROFILE SELECTION
+        // ============================================
+        function buildProfiles() {
+            const container = document.getElementById('profiles-container');
+            container.innerHTML = '';
+
+            CONTENT.profiles.forEach(profile => {
+                const card = document.createElement('div');
+                card.className = 'profile-card';
+                card.onclick = () => selectProfile(profile);
+
+                const avatar = document.createElement('div');
+                avatar.className = 'profile-avatar';
+                
+                if (profile.image) {
+                    avatar.style.backgroundImage = `url(${profile.image})`;
+                    avatar.style.backgroundSize = 'cover';
+                    avatar.style.backgroundPosition = 'center';
+                } else {
+                    avatar.textContent = '❤️';
+                }
+
+                const name = document.createElement('div');
+                name.className = 'profile-name';
+                name.textContent = profile.name;
+
+                card.appendChild(avatar);
+                card.appendChild(name);
+                container.appendChild(card);
+            });
+        }
+
+        function selectProfile(profile) {
+            document.getElementById('profile-screen').classList.remove('active');
+            document.getElementById('main-screen').classList.add('active');
+        }
+
+        // ============================================
+        // MAIN CONTENT
+        // ============================================
+        function buildMainContent() {
+            // Navbar logo
+            document.getElementById('nav-logo').textContent = CONFIG.siteName;
+
+            // Hero section
+            const hero = document.getElementById('hero');
+            hero.style.backgroundImage = `url(${CONTENT.hero.media})`;
+            document.getElementById('hero-badge').textContent = CONTENT.hero.badge;
+            document.getElementById('hero-title').textContent = CONTENT.hero.title;
+            document.getElementById('hero-description').textContent = CONTENT.hero.description;
+
+            // Content categories
+            const contentSection = document.getElementById('content-section');
+            contentSection.innerHTML = '';
+
+            CONTENT.categories.forEach(category => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category';
+
+                const title = document.createElement('h2');
+                title.className = 'category-title';
+                title.textContent = category.name;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'cards-wrapper';
+
+                const leftArrow = document.createElement('button');
+                leftArrow.className = 'scroll-arrow scroll-arrow-left';
+                leftArrow.textContent = '‹';
+                leftArrow.onclick = () => scrollCards(container, -1);
+
+                const container = document.createElement('div');
+                container.className = 'cards-container';
+
+                category.items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.style.backgroundImage = `url(${item.media})`;
+                    card.onclick = () => {
+                        if (item.isLetter) {
+                            openLetter();
+                        } else {
+                            openDetail(item);
+                        }
+                    };
+
+                    const info = document.createElement('div');
+                    info.className = 'card-info';
+                    info.innerHTML = `
+                        <div class="card-title">${item.title}</div>
+                        <div class="card-match">${item.match} Match</div>
+                    `;
+
+                    card.appendChild(info);
+                    container.appendChild(card);
+                });
+
+                const rightArrow = document.createElement('button');
+                rightArrow.className = 'scroll-arrow scroll-arrow-right';
+                rightArrow.textContent = '›';
+                rightArrow.onclick = () => scrollCards(container, 1);
+
+                wrapper.appendChild(leftArrow);
+                wrapper.appendChild(container);
+                wrapper.appendChild(rightArrow);
+
+                categoryDiv.appendChild(title);
+                categoryDiv.appendChild(wrapper);
+                contentSection.appendChild(categoryDiv);
+            });
+        }
+
+        function scrollCards(container, direction) {
+            const scrollAmount = 320;
+            container.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // ============================================
+        // DETAIL MODAL
+        // ============================================
+        function openDetail(item) {
+            const modal = document.getElementById('detail-modal');
+            document.getElementById('modal-media').src = item.media;
+            document.getElementById('modal-match').textContent = `${item.match || '100%'} Match`;
+            document.getElementById('modal-date').textContent = item.date || '';
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-description').textContent = item.description;
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            if (item.tags) {
+                item.tags.forEach(tag => {
+                    const tagEl = document.createElement('span');
+                    tagEl.className = 'tag';
+                    tagEl.textContent = tag;
+                    tagsContainer.appendChild(tagEl);
+                });
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetail() {
+            document.getElementById('detail-modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ============================================
+        // LOVE LETTER
+        // ============================================
+        function openLetter() {
+            const letterScreen = document.getElementById('letter-screen');
+            document.getElementById('letter-title').textContent = CONTENT.letterForYou.title;
+            document.getElementById('letter-message').textContent = CONTENT.letterForYou.message;
+            letterScreen.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLetter() {
+            document.getElementById('letter-screen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDetail();
+                closeLetter();
+            }
+        });
+    </script>
+</body>
+</html>
