@@ -1061,6 +1061,12 @@
                 container.className = 'cards-container';
 
                 category.items.forEach(item => {
+                    // Randomize match percentage between 90-100 once per item
+                    if (!item._matchAssigned) {
+                        item.match = (Math.floor(Math.random() * 11) + 90) + '%';
+                        item._matchAssigned = true;
+                    }
+
                     const card = document.createElement('div');
                     card.className = 'card';
                     card.onclick = () => {
