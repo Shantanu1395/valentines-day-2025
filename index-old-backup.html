@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetFlix - A Love Story Worth Streaming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #141414;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           SPLASH SCREEN
+           ============================================ */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeOut 0.5s ease 2.5s forwards;
+        }
+
+        .splash-logo {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #E50914;
+            animation: scaleIn 1s ease-out;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* ============================================
+           PROFILE SELECT SCREEN
+           ============================================ */
+        #profile-screen {
+            display: none;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #profile-screen.active {
+            display: flex;
+        }
+
+        .profile-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .profiles-container {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-card {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+            border: 3px solid transparent;
+            transition: border-color 0.3s ease;
+            object-fit: cover;
+            background: linear-gradient(135deg, #E50914, #831010);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+        }
+
+        .profile-card:hover .profile-avatar {
+            border-color: #fff;
+        }
+
+        .profile-name {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #808080;
+            transition: color 0.3s ease;
+        }
+
+        .profile-card:hover .profile-name {
+            color: #fff;
+        }
+
+        /* ============================================
+           MAIN BROWSE SCREEN
+           ============================================ */
+        #main-screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #main-screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+            z-index: 100;
+            transition: background 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: #141414;
+        }
+
+        .nav-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #E50914;
+            cursor: pointer;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            white-space: nowrap;
+            max-width: 70vw;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links li {
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            color: #e5e5e5;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:active {
+            color: #E50914;
+        }
+
+        /* Hero Banner */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 0 3rem;
+            overflow: hidden;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 50%, rgba(0,0,0,0.8) 100%),
+                        linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #E50914;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border-radius: 3px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: #e5e5e5;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-play {
+            background: #fff;
+            color: #000;
+        }
+
+        .btn-play:hover {
+            background: rgba(255,255,255,0.8);
+        }
+
+        .btn-info {
+            background: rgba(109,109,110,0.7);
+            color: #fff;
+        }
+
+        .btn-info:hover {
+            background: rgba(109,109,110,0.5);
+        }
+
+        /* Content Rows */
+        .content-section {
+            padding: 0 3rem 3rem;
+            margin-top: -120px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .category {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .cards-wrapper {
+            position: relative;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 1rem;
+            scrollbar-width: none;
+        }
+
+        .cards-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            min-width: 300px;
+            height: 170px;
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #222;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .card:hover .card-info {
+            opacity: 1;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-match {
+            color: #46d369;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .card-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            opacity: 0.8;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .card:hover .card-play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .scroll-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.3s ease;
+        }
+
+        .cards-wrapper:hover .scroll-arrow {
+            display: flex;
+        }
+
+        .scroll-arrow:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .scroll-arrow-left {
+            left: 0;
+        }
+
+        .scroll-arrow-right {
+            right: 0;
+        }
+
+        /* ============================================
+           DETAIL MODAL
+           ============================================ */
+        #detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        #detail-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #181818;
+            border-radius: 8px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #181818;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #333;
+        }
+
+        .modal-media {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .modal-info {
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-match {
+            color: #46d369;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .modal-date {
+            color: #808080;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e5e5e5;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #e5e5e5;
+        }
+
+        /* ============================================
+           LOVE LETTER SCREEN (Netflix Style)
+           ============================================ */
+        #letter-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            z-index: 2000;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #letter-screen.active {
+            display: flex;
+        }
+
+        .letter-container {
+            background: linear-gradient(180deg, #1a1a2e 0%, #141414 30%, #141414 100%);
+            color: #e5e5e5;
+            padding: 4rem 3rem 3rem;
+            max-width: 800px;
+            width: 100%;
+            min-height: 100vh;
+            animation: slideUp 0.5s ease;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .letter-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(20, 20, 20, 0.7);
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #fff;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+        }
+
+        .letter-close:hover {
+            background: rgba(229, 9, 20, 0.8);
+            transform: scale(1.1);
+        }
+
+        .letter-netflix-badge {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 3.5rem;
+            color: #E50914;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .letter-series-label {
+            font-size: 0.85rem;
+            color: #999;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .letter-title {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            color: #fff;
+            text-align: left;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .letter-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .letter-match {
+            color: #46d369;
+            font-weight: 700;
+        }
+
+        .letter-year {
+            color: #bcbcbc;
+        }
+
+        .letter-rating {
+            color: #bcbcbc;
+        }
+
+        .letter-tag {
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.15rem 0.6rem;
+            border-radius: 3px;
+            color: #bcbcbc;
+            font-size: 0.8rem;
+        }
+
+        .letter-message {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            white-space: pre-line;
+            color: #d2d2d2;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            border-left: 3px solid #E50914;
+            padding-left: 1.5rem;
+            margin: 1rem 0 2.5rem;
+        }
+
+        .letter-sign-off {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 1rem;
+        }
+
+        .letter-hearts {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        .letter-credits {
+            text-align: center;
+            color: #808080;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .letter-credits strong {
+            color: #e5e5e5;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 1rem;
+                max-width: 60vw;
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                height: 60vh;
+                padding: 0 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .content-section {
+                padding: 0 1.5rem 2rem;
+                margin-top: -80px;
+            }
+
+            .card {
+                min-width: 200px;
+                height: 120px;
+            }
+
+            .profile-title {
+                font-size: 2rem;
+            }
+
+            .profiles-container {
+                gap: 2rem;
+            }
+
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .splash-logo {
+                font-size: 2.5rem;
+            }
+
+            .letter-container {
+                padding: 3rem 1.5rem 2rem;
+            }
+
+            .letter-netflix-badge {
+                font-size: 2.5rem;
+            }
+
+            .letter-series-label {
+                font-size: 0.7rem;
+                letter-spacing: 2px;
+            }
+
+            .letter-title {
+                font-size: 1.8rem;
+            }
+
+            .letter-meta {
+                font-size: 0.8rem;
+                gap: 0.6rem;
+            }
+
+            .letter-message {
+                font-size: 1rem;
+                padding-left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-logo">NETFLIX</div>
+    </div>
+
+    <!-- Profile Selection Screen -->
+    <div id="profile-screen">
+        <h1 class="profile-title">Who's watching?</h1>
+        <div class="profiles-container" id="profiles-container"></div>
+    </div>
+
+    <!-- Main Browse Screen -->
+    <div id="main-screen">
+        <!-- Navbar -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-logo" id="nav-logo"></div>
+            <ul class="nav-links" id="nav-links"></ul>
+        </nav>
+
+        <!-- Hero Banner -->
+        <div class="hero" id="hero">
+            <img id="hero-bg-img" class="hero-bg-img" src="" alt="Hero">
+            <div class="hero-content">
+                <div class="hero-badge" id="hero-badge"></div>
+                <h1 class="hero-title" id="hero-title"></h1>
+                <p class="hero-description" id="hero-description"></p>
+                <div class="hero-buttons">
+                    <button class="btn btn-play" onclick="openDetail(CONTENT.hero)">
+                        ▶ Play
+                    </button>
+                    <button class="btn btn-info" onclick="openDetail(CONTENT.hero)">
+                        ℹ More Info
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Rows -->
+        <div class="content-section" id="content-section"></div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDetail()">×</button>
+            <img id="modal-image" class="modal-media" src="" alt="" style="display: none;">
+            <video id="modal-video" class="modal-media" controls style="display: none;">
+                <source src="" type="video/mp4">
+                <source src="" type="video/quicktime">
+                Your browser does not support the video tag.
+            </video>
+            <div class="modal-info">
+                <div class="modal-header">
+                    <span class="modal-match" id="modal-match"></span>
+                    <span class="modal-date" id="modal-date"></span>
+                </div>
+                <h2 class="modal-title" id="modal-title"></h2>
+                <p class="modal-description" id="modal-description"></p>
+                <div class="modal-tags" id="modal-tags"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Letter Screen -->
+    <div id="letter-screen">
+        <div class="letter-container">
+            <button class="letter-close" onclick="closeLetter()">×</button>
+            <div class="letter-netflix-badge">N</div>
+            <div class="letter-series-label">A NETFLIX ORIGINAL</div>
+            <h1 class="letter-title" id="letter-title"></h1>
+            <div class="letter-meta">
+                <span class="letter-match">100% Match</span>
+                <span class="letter-year">2026</span>
+                <span class="letter-rating">❤️ Rated: Forever</span>
+                <span class="letter-tag">Romance</span>
+            </div>
+            <div class="letter-message" id="letter-message"></div>
+            <div class="letter-sign-off">
+                <div class="letter-hearts">❤️ 💕 ❤️</div>
+                <div class="letter-credits">Written, Directed & Produced by <strong>Shanu</strong></div>
+                <div class="letter-credits">Starring <strong>Gunjan</strong> & <strong>Shanu</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load configuration -->
+    <script src="content.js"></script>
+
+    <!-- Main JavaScript -->
+    <script>
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Show profile screen after splash
+            setTimeout(() => {
+                document.getElementById('profile-screen').classList.add('active');
+            }, 3000);
+
+            // Update splash logo with site name
+            document.querySelector('.splash-logo').textContent = CONFIG.siteName.toUpperCase();
+
+            // Build profile selection
+            buildProfiles();
+
+            // Build main content (hidden initially)
+            buildMainContent();
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+
+        // ============================================
+        // PROFILE SELECTION
+        // ============================================
+        function buildProfiles() {
+            const container = document.getElementById('profiles-container');
+            container.innerHTML = '';
+
+            CONTENT.profiles.forEach(profile => {
+                const card = document.createElement('div');
+                card.className = 'profile-card';
+                card.onclick = () => selectProfile(profile);
+
+                const avatar = document.createElement('div');
+                avatar.className = 'profile-avatar';
+                
+                if (profile.image) {
+                    // URL-encode the path to handle spaces in filenames
+                    const encodedImagePath = encodeURI(profile.image);
+                    avatar.style.backgroundImage = `url(${encodedImagePath})`;
+                    avatar.style.backgroundSize = 'cover';
+                    avatar.style.backgroundPosition = 'center';
+                } else {
+                    avatar.textContent = '❤️';
+                }
+
+                const name = document.createElement('div');
+                name.className = 'profile-name';
+                name.textContent = profile.name;
+
+                card.appendChild(avatar);
+                card.appendChild(name);
+                container.appendChild(card);
+            });
+        }
+
+        function selectProfile(profile) {
+            document.getElementById('profile-screen').classList.remove('active');
+            document.getElementById('main-screen').classList.add('active');
+        }
+
+        // ============================================
+        // MAIN CONTENT
+        // ============================================
+        function buildMainContent() {
+            // Navbar logo
+            document.getElementById('nav-logo').textContent = CONFIG.siteName;
+
+            // Hero section - use <img> tag for reliable image loading
+            document.getElementById('hero-bg-img').src = CONTENT.hero.media;
+            document.getElementById('hero-badge').textContent = CONTENT.hero.badge;
+            document.getElementById('hero-title').textContent = CONTENT.hero.title;
+            document.getElementById('hero-description').textContent = CONTENT.hero.description;
+
+            // Build dynamic nav links
+            const navLinks = document.getElementById('nav-links');
+            navLinks.innerHTML = '';
+            const homeLi = document.createElement('li');
+            const homeA = document.createElement('a');
+            homeA.href = '#hero';
+            homeA.textContent = 'Home';
+            homeA.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+            });
+            homeLi.appendChild(homeA);
+            navLinks.appendChild(homeLi);
+
+            // Content categories
+            const contentSection = document.getElementById('content-section');
+            contentSection.innerHTML = '';
+
+            CONTENT.categories.forEach((category, index) => {
+                const categoryId = 'category-' + index;
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category';
+                categoryDiv.id = categoryId;
+
+                // Add nav link for this category
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + categoryId;
+                // Strip emoji for cleaner nav label
+                a.textContent = category.name.replace(/[\u{1F000}-\u{1FFFF}]|[\u{2600}-\u{27BF}]|[\u{FE00}-\u{FEFF}]|[\u{1F900}-\u{1F9FF}]|[\u{200D}]|[\u{20E3}]|[\u{FE0F}]/gu, '').trim();
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById(categoryId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                li.appendChild(a);
+                navLinks.appendChild(li);
+
+                const title = document.createElement('h2');
+                title.className = 'category-title';
+                title.textContent = category.name;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'cards-wrapper';
+
+                const leftArrow = document.createElement('button');
+                leftArrow.className = 'scroll-arrow scroll-arrow-left';
+                leftArrow.textContent = '‹';
+                leftArrow.onclick = () => scrollCards(container, -1);
+
+                const container = document.createElement('div');
+                container.className = 'cards-container';
+
+                category.items.forEach(item => {
+                    // Randomize match percentage between 90-100 once per item
+                    if (!item._matchAssigned) {
+                        item.match = (Math.floor(Math.random() * 11) + 90) + '%';
+                        item._matchAssigned = true;
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.onclick = () => {
+                        if (item.isLetter) {
+                            openLetter();
+                        } else {
+                            openDetail(item);
+                        }
+                    };
+
+                    // Use <img> tag - handles EXIF orientation, all formats, lazy loading
+                    const img = document.createElement('img');
+                    img.className = 'card-img';
+                    img.loading = 'lazy';
+                    img.alt = item.title;
+
+                    if (item.thumbnail) {
+                        // Use explicit thumbnail if provided
+                        img.src = item.thumbnail;
+                    } else if (item.type === 'video') {
+                        // Auto-generate thumbnail from video
+                        generateVideoThumbnail(item.media, img);
+                    } else {
+                        // Use the photo directly
+                        img.src = item.media;
+                    }
+                    card.appendChild(img);
+
+                    // Overlay for hover gradient
+                    const overlay = document.createElement('div');
+                    overlay.className = 'card-overlay';
+                    card.appendChild(overlay);
+
+                    // Add play icon for videos
+                    if (item.type === 'video') {
+                        const playIcon = document.createElement('div');
+                        playIcon.className = 'card-play-icon';
+                        playIcon.textContent = '▶';
+                        card.appendChild(playIcon);
+                    }
+
+                    const info = document.createElement('div');
+                    info.className = 'card-info';
+                    info.innerHTML = `
+                        <div class="card-title">${item.title}</div>
+                        <div class="card-match">${item.match} Match</div>
+                    `;
+
+                    card.appendChild(info);
+                    container.appendChild(card);
+                });
+
+                const rightArrow = document.createElement('button');
+                rightArrow.className = 'scroll-arrow scroll-arrow-right';
+                rightArrow.textContent = '›';
+                rightArrow.onclick = () => scrollCards(container, 1);
+
+                wrapper.appendChild(leftArrow);
+                wrapper.appendChild(container);
+                wrapper.appendChild(rightArrow);
+
+                categoryDiv.appendChild(title);
+                categoryDiv.appendChild(wrapper);
+                contentSection.appendChild(categoryDiv);
+            });
+        }
+
+        function scrollCards(container, direction) {
+            const scrollAmount = 320;
+            container.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // ============================================
+        // AUTO VIDEO THUMBNAIL GENERATOR
+        // ============================================
+        // Captures a frame from the video and sets it as the img src
+        // No manual thumbnail creation needed - just add your video!
+        function generateVideoThumbnail(videoSrc, imgElement) {
+            const video = document.createElement('video');
+            video.crossOrigin = 'anonymous';
+            video.muted = true;
+            video.preload = 'metadata';
+            video.src = videoSrc;
+
+            video.addEventListener('loadedmetadata', () => {
+                // Seek to a random point in the first half of the video
+                const randomTime = Math.random() * (video.duration * 0.5);
+                video.currentTime = Math.max(0.5, randomTime); // at least 0.5s in
+            });
+
+            video.addEventListener('seeked', () => {
+                // Draw the frame to a canvas
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                // Convert canvas to image and set on the img element
+                try {
+                    imgElement.src = canvas.toDataURL('image/jpeg', 0.8);
+                } catch (e) {
+                    // Fallback: show a gradient placeholder
+                    imgElement.style.display = 'none';
+                    imgElement.parentElement.style.background = 'linear-gradient(135deg, #E50914, #831010)';
+                }
+
+                // Clean up
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            });
+
+            video.addEventListener('error', () => {
+                // Fallback: show a styled placeholder
+                imgElement.style.display = 'none';
+                imgElement.parentElement.style.background = 'linear-gradient(135deg, #E50914, #831010)';
+            });
+        }
+
+        // ============================================
+        // DETAIL MODAL
+        // ============================================
+        function openDetail(item) {
+            const modal = document.getElementById('detail-modal');
+            const modalImage = document.getElementById('modal-image');
+            const modalVideo = document.getElementById('modal-video');
+            
+            // Show image or video based on type
+            if (item.type === 'video') {
+                modalImage.style.display = 'none';
+                modalVideo.style.display = 'block';
+                const sources = modalVideo.querySelectorAll('source');
+                // URL-encode the media path to handle spaces
+                const encodedMediaPath = encodeURI(item.media);
+                sources.forEach(source => source.src = encodedMediaPath);
+                modalVideo.load();
+            } else {
+                modalVideo.style.display = 'none';
+                modalImage.style.display = 'block';
+                // URL-encode the media path to handle spaces
+                modalImage.src = encodeURI(item.media);
+            }
+            
+            document.getElementById('modal-match').textContent = `${item.match || '100%'} Match`;
+            document.getElementById('modal-date').textContent = item.date || '';
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-description').textContent = item.description;
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            if (item.tags) {
+                item.tags.forEach(tag => {
+                    const tagEl = document.createElement('span');
+                    tagEl.className = 'tag';
+                    tagEl.textContent = tag;
+                    tagsContainer.appendChild(tagEl);
+                });
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetail() {
+            const modalVideo = document.getElementById('modal-video');
+            modalVideo.pause();
+            document.getElementById('detail-modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ============================================
+        // LOVE LETTER
+        // ============================================
+        function openLetter() {
+            const letterScreen = document.getElementById('letter-screen');
+            document.getElementById('letter-title').textContent = CONTENT.letterForYou.title;
+            document.getElementById('letter-message').textContent = CONTENT.letterForYou.message;
+            // Set dynamic Netflix-style metadata from config
+            document.querySelector('.letter-series-label').textContent = 'A ' + CONFIG.siteName.toUpperCase() + ' ORIGINAL';
+            document.querySelector('.letter-credits:nth-child(2)').innerHTML = 'Written, Directed & Produced by <strong>' + CONFIG.yourName + '</strong>';
+            document.querySelector('.letter-credits:nth-child(3)').innerHTML = 'Starring <strong>' + CONFIG.partnerName + '</strong> & <strong>' + CONFIG.yourName + '</strong>';
+            letterScreen.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            // Ensure letter scrolls to top so title "A Letter For You, Gunjan" is fully visible
+            letterScreen.scrollTop = 0;
+        }
+
+        function closeLetter() {
+            document.getElementById('letter-screen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDetail();
+                closeLetter();
+            }
+        });
+    </script>
+</body>
+</html>

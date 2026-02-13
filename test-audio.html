@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Test</title>
+</head>
+<body style="background: #000; color: #fff; padding: 50px; font-family: Arial;">
+    <h1>Netflix Sound Test</h1>
+    
+    <button onclick="playTadum()" style="padding: 20px; font-size: 20px; margin: 10px;">
+        Play Netflix Ta-Dum
+    </button>
+    
+    <button onclick="playMusic()" style="padding: 20px; font-size: 20px; margin: 10px;">
+        Play Romantic Music
+    </button>
+    
+    <div id="status" style="margin-top: 20px; font-size: 16px;"></div>
+    
+    <audio id="tadum" preload="auto">
+        <source src="music/netflix-start.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="music" preload="auto">
+        <source src="music/romantic-song.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        function log(msg) {
+            document.getElementById('status').innerHTML += msg + '<br>';
+            console.log(msg);
+        }
+        
+        function playTadum() {
+            log('Attempting to play ta-dum...');
+            const audio = document.getElementById('tadum');
+            audio.volume = 0.7;
+            audio.play()
+                .then(() => log('✅ Ta-dum playing!'))
+                .catch(e => log('❌ Error: ' + e.message));
+        }
+        
+        function playMusic() {
+            log('Attempting to play music...');
+            const audio = document.getElementById('music');
+            audio.volume = 0.3;
+            audio.currentTime = 5;
+            audio.play()
+                .then(() => log('✅ Music playing!'))
+                .catch(e => log('❌ Error: ' + e.message));
+        }
+        
+        // Try autoplay on load
+        window.addEventListener('DOMContentLoaded', () => {
+            log('Page loaded. Click buttons to test audio.');
+            
+            // Try autoplay
+            setTimeout(() => {
+                log('Trying autoplay...');
+                playTadum();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

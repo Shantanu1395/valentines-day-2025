@@ -224,3 +224,7 @@ If something's not working:
 ---
 
 **Happy Valentine's Day! 💕**
+
+
+cd /Users/ssaini/Documents/Playground/ValentinesWebsite && python3 -m http.server 8080 --bind 0.0.0.0
+http://192.168.1.3:8080

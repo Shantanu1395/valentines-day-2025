@@ -57,7 +57,7 @@ const CONTENT = {
         },
         {
           title: "Coffee Evening",
-          description: "Your sleepy smile over morning coffee - my favorite view",
+          description: "Your sleepy smile over evening coffee - my favorite view",
           media: "photos/Coffee-Evening.jpg",
           type: "photo",
           date: "Every Day",
@@ -136,12 +136,12 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Into the Wild",
-          description: "Our first trek together — sore feet, happy hearts",
+          title: "Into the Church",
+          description: "Our first trip together post marriage — sore feet, happy hearts",
           media: "photos/adventures-1.jpg",
           type: "photo",
           date: "October 2023",
-          tags: ["Adventure", "Travel"],
+          tags: ["Travel"],
           match: "100%"
         },
         {
@@ -163,7 +163,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Chasing Thrills",
+          title: "Chasing Sunsets",
           description: "That rush of adrenaline is better when shared with you",
           media: "videos/adventures-4.mov",
           type: "video",
@@ -172,8 +172,8 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Sunset Drive",
-          description: "Golden hour on the highway, your hand in mine",
+          title: "Shooting the cans",
+          description: "Golden hour shooting, smashing all the targets",
           media: "videos/adventures-5.mov",
           type: "video",
           date: "December 2024",
@@ -181,7 +181,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Trail Blazers",
+          title: "First Pasta Date",
           description: "We didn't find the trail — we made our own",
           media: "photos/adventures-6.jpg",
           type: "photo",
@@ -217,7 +217,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Wanderlust",
+          title: "Our first time on the beach",
           description: "Every trip with you feels like a honeymoon",
           media: "photos/adventures-10.jpg",
           type: "photo",
@@ -226,7 +226,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Journey Highlights",
+          title: "Mini Paragliding",
           description: "The best moments from our favourite trip, replayed",
           media: "videos/adventures-11.mov",
           type: "video",
@@ -235,7 +235,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Exploring Together",
+          title: "Exploring Uncharted Routes Together",
           description: "New places, same butterflies — always with you",
           media: "videos/adventures-12.mp4",
           type: "video",
@@ -400,7 +400,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Everyday Magic",
+          title: "Second Date, First Technically :)",
           description: "You turn ordinary days into my favourite memories",
           media: "photos/moments-7.jpg",
           type: "photo",
@@ -443,7 +443,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Group Hug",
+          title: "Group Trips",
           description: "Some friendships are forever — ours is proof",
           media: "photos/family-and-friends-4.jpg",
           type: "photo",
@@ -452,7 +452,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Celebration Time",
+          title: "The one with friends",
           description: "Every milestone is sweeter with the people we love",
           media: "photos/family-and-friends-5.jpg",
           type: "photo",
@@ -461,7 +461,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Game Night",
+          title: "Brother's always right",
           description: "We always team up — and we always win",
           media: "photos/family-and-friends-6.jpg",
           type: "photo",
@@ -488,7 +488,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Cheers To Us",
+          title: "The one with dadiji",
           description: "To the friends who became family along the way",
           media: "photos/family-and-friends-9.jpg",
           type: "photo",
@@ -497,7 +497,7 @@ const CONTENT = {
           match: "100%"
         },
         {
-          title: "Weekend Vibes",
+          title: "The unexplored temple",
           description: "The best weekends are the ones spent with our favourites",
           media: "photos/family-and-friends-10.jpg",
           type: "photo",
@@ -620,6 +620,137 @@ const CONTENT = {
       ]
     }
   ],
+
+  // ============================================
+  // PUZZLE (3x3 sliding puzzle)
+  // ============================================
+  puzzle: {
+    image: "photos/Beach-Sunset.jpg",
+    title: "Complete Our Memory",
+    subtitle: "Slide the tiles to reveal our adventure photo!",
+    successMessage: "You did it! Every piece of our story fits perfectly together ❤️"
+  },
+
+  // ============================================
+  // QUIZ
+  // ============================================
+  quiz: {
+    title: "How Well Do You Know Us?",
+    subtitle: "A NETFLIX INTERACTIVE SPECIAL",
+    questions: [
+      {
+        question: "What always makes Gunjan smile no matter what?",
+        options: ["Chocolate", "A bad joke from Shanu", "Surprise gifts", "All of the above"],
+        correct: 3
+      },
+      {
+        question: "What's our go-to comfort activity together?",
+        options: ["Watching shows", "Cooking together", "Long drives", "Gaming"],
+        correct: 0
+      },
+      {
+        question: "If we were a Netflix genre, what would we be?",
+        options: ["Action-Adventure", "Romantic Comedy", "Documentary", "Thriller"],
+        correct: 0
+      },
+      {
+        question: "What's the best part of our trips?",
+        options: ["The destination", "The playlists", "Getting hilariously lost", "Snack stops"],
+        correct: 2
+      },
+      {
+        question: "What does Gunjan do when she's really happy?",
+        options: ["Quiet smile", "Dances spontaneously", "Calls everyone she knows", "Hugs his Shanu"],
+        correct: 3
+      },
+      {
+        question: "How do we usually settle disagreements?",
+        options: ["Saying sorry!", "Whoever hugs first wins", "Sleep solves everything", "We never disagree"],
+        correct: 1
+      },
+      {
+        question: "What would our couple movie be titled?",
+        options: ["The Perfect Match", "Two Hearts, One WiFi", "Love & Other Adventures", "The Endless Season"],
+        correct: 2
+      }
+    ],
+    results: {
+      perfect: "SOULMATE STATUS 💯 You know us better than Netflix knows your watch history!",
+      great: "SUPERFAN 🌟 You're practically part of our story!",
+      good: "TRUE FAN 💕 You know us pretty well!",
+      okay: "CASUAL VIEWER 😄 Time to binge-watch our love story!"
+    }
+  },
+
+  // ============================================
+  // TOP 10 COUNTDOWN
+  // ============================================
+  top10: {
+    title: "Top 10 Reasons I Love You",
+    items: [
+      { number: 10, reason: "Your terrible jokes that somehow always make me laugh", media: "photos/candid-moments-3.jpg" },
+      { number: 9, reason: "The way your eyes light up when you see me", media: "photos/date-night-2.jpg" },
+      { number: 8, reason: "How you make everyone around you feel special and loved", media: "photos/family-and-friends-1.jpg" },
+      { number: 7, reason: "Your fearless spirit on every adventure we take", media: "photos/adventures-3.jpg" },
+      { number: 6, reason: "Those little moments which last for eternity", media: "photos/moments-6.jpg" },
+      { number: 5, reason: "Your quiet strength when things get tough", media: "photos/reasons-i-love-you-2.jpg" },
+      { number: 4, reason: "The way you dress ethnically", media: "photos/festivals-1.jpg" },
+      { number: 3, reason: "Your heart — so big it could hold the whole world", media: "photos/reasons-i-love-you-3.jpg" },
+      { number: 2, reason: "Every quiet moment we share says more than words ever could", media: "photos/moments-5.jpg" },
+      { number: 1, reason: "You chose me. And I'd choose you in every single lifetime.", media: "photos/Our-Greatest-Adventure.jpg" }
+    ]
+  },
+
+  // ============================================
+  // RELATIONSHIP TIMELINE
+  // ============================================
+  timeline: [
+    { date: "29 June 2024", title: "The Beginning", description: "Where our story began — First time we got on a call", emoji: "💫" },
+    { date: "Early 2023", title: "First Adventures", description: "Beach sunsets, first dances, and falling deeper every single day", emoji: "🌅" },
+    { date: "Mid 2023", title: "The Explorer Phase", description: "Mountains, waterfalls, airports — adventure became our love language", emoji: "🏔️" },
+    { date: "2024", title: "Growing Together", description: "Date nights, celebrations, and building our own little world", emoji: "🌱" },
+    { date: "Early 2025", title: "Stronger Than Ever", description: "Festivals, road trips, and friends who became family", emoji: "💪" },
+    { date: "Late 2025", title: "The Candid Era", description: "Unposed moments, lazy Sundays, and loving every imperfect detail", emoji: "📸" },
+    { date: "Feb 2026", title: "Valentine's Forever", description: "This isn't just a day — it's a promise for every season ahead", emoji: "💍" }
+  ],
+
+  // ============================================
+  // COMING SOON
+  // ============================================
+  comingSoon: [
+    { title: "Season 2026: The Grand Adventure", description: "New destinations, new memories, same love — coming this year", tag: "COMING SOON" },
+    { title: "Episode: Our Dream Home", description: "A place that's truly ours, filled with love and laughter", tag: "IN DEVELOPMENT" },
+    { title: "Special: Around the World Together", description: "Every country, every culture, every sunset — with you", tag: "WISHLIST" },
+    { title: "Series Finale: Growing Old Together", description: "Spoiler alert: there's no finale. This show runs forever.", tag: "RENEWED FOREVER" }
+  ],
+
+  // ============================================
+  // CHOOSE OUR NEXT ADVENTURE
+  // ============================================
+  chooseAdventure: {
+    question: "What Should Our Next Adventure Be?",
+    description: "Choose wisely... or don't. Every path leads to us.",
+    options: [
+      {
+        title: "Beach Paradise",
+        emoji: "🏖️",
+        description: "Crystal waters, golden sand, and cocktails at sunset. Swimming by day, stargazing by night. Pure tropical bliss.",
+        tagline: "Rating: ☀️☀️☀️☀️☀️"
+      },
+      {
+        title: "Mountain Retreat",
+        emoji: "🏔️",
+        description: "Cozy cabins, misty mornings, and trails to breathtaking views. Hot cocoa by the fire and stargazing with no city lights.",
+        tagline: "Rating: ❄️❄️❄️❄️❄️"
+      },
+      {
+        title: "City Escape",
+        emoji: "🌃",
+        description: "Rooftop bars, hidden cafés, art galleries, and getting wonderfully lost in streets we've never walked. The world is our playground.",
+        tagline: "Rating: 🌟🌟🌟🌟🌟"
+      }
+    ]
+  },
 
   // ============================================
   // FINAL LOVE LETTER (opens from the last card)

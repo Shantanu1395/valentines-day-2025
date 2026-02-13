@@ -24,7 +24,154 @@
         }
 
         /* ============================================
-           SPLASH SCREEN
+           CONFETTI & PARTICLES SYSTEM
+           ============================================ */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            font-size: 20px;
+            animation: float-up 4s linear forwards;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ============================================
+           PASSWORD SCREEN
+           ============================================ */
+        #password-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+        }
+
+        #password-screen.hidden {
+            display: none;
+        }
+
+        .password-logo {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #E50914;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+            margin-bottom: 3rem;
+        }
+
+        .password-container {
+            background: rgba(0, 0, 0, 0.75);
+            padding: 3rem 4rem;
+            border-radius: 8px;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .password-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-align: center;
+        }
+
+        .password-hint {
+            font-size: 0.95rem;
+            color: #b3b3b3;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .password-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            background: #333;
+            border: 1px solid #555;
+            border-radius: 4px;
+            color: #fff;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #E50914;
+            background: #454545;
+        }
+
+        .password-input.error {
+            border-color: #E50914;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .password-error {
+            color: #E50914;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .password-error.visible {
+            display: block;
+        }
+
+        .password-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: #E50914;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .password-btn:hover {
+            background: #f40612;
+        }
+
+        .password-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ============================================
+           SPLASH SCREEN WITH TA-DUM ANIMATION
            ============================================ */
         #splash-screen {
             position: fixed;
@@ -37,28 +184,96 @@
             justify-content: center;
             align-items: center;
             z-index: 10000;
-            animation: fadeOut 0.5s ease 2.5s forwards;
+            animation: fadeOut 0.5s ease 3.5s forwards;
+            cursor: pointer;
+        }
+
+        #splash-screen.hidden {
+            display: none;
         }
 
         .splash-logo {
             font-size: 5rem;
             font-weight: 900;
             color: #E50914;
-            animation: scaleIn 1s ease-out;
+            animation: tadum 2s ease-out;
             text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
             font-family: 'Impact', 'Arial Black', sans-serif;
             letter-spacing: 0.05em;
             text-transform: uppercase;
+            filter: drop-shadow(0 0 30px #E50914);
         }
 
-        @keyframes scaleIn {
-            0% { transform: scale(0); opacity: 0; }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); opacity: 1; }
+        @keyframes tadum {
+            0% { 
+                transform: scale(0) rotateY(-180deg); 
+                opacity: 0;
+                filter: blur(20px) drop-shadow(0 0 0 #E50914);
+            }
+            40% { 
+                transform: scale(1.3) rotateY(0deg); 
+                opacity: 1;
+                filter: blur(0px) drop-shadow(0 0 50px #E50914);
+            }
+            60% { 
+                transform: scale(0.95) rotateY(0deg);
+                filter: drop-shadow(0 0 40px #E50914);
+            }
+            100% { 
+                transform: scale(1) rotateY(0deg); 
+                opacity: 1;
+                filter: drop-shadow(0 0 30px #E50914);
+            }
         }
 
         @keyframes fadeOut {
             to { opacity: 0; visibility: hidden; }
+        }
+
+        /* ============================================
+           MUSIC TOGGLE BUTTON
+           ============================================ */
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .music-toggle.visible {
+            display: flex;
+        }
+
+        .music-toggle:hover {
+            background: rgba(229, 9, 20, 0.9);
+            border-color: #E50914;
+            transform: scale(1.1);
+        }
+
+        .music-toggle.playing {
+            border-color: #46d369;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(70, 211, 105, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(70, 211, 105, 0); }
+        }
+
+        .music-icon {
+            font-size: 1.5rem;
+            color: #fff;
         }
 
         /* ============================================
@@ -558,10 +773,6 @@
             font-size: 1.2rem;
         }
 
-        .modal-date {
-            color: #808080;
-        }
-
         .modal-title {
             font-size: 2rem;
             margin-bottom: 1rem;
@@ -748,6 +959,721 @@
         }
 
         /* ============================================
+           QUIZ SCREEN
+           ============================================ */
+        #quiz-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            z-index: 3000;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #quiz-screen.active {
+            display: block !important;
+        }
+
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .quiz-badge {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 3rem;
+            color: #E50914;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-subtitle {
+            color: #999;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-question {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .question-number {
+            color: #E50914;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #E50914;
+        }
+
+        .quiz-option.selected {
+            background: rgba(229, 9, 20, 0.2);
+            border-color: #E50914;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .quiz-btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #E50914;
+            color: #fff;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .quiz-btn:hover {
+            background: #b20710;
+        }
+
+        .quiz-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .quiz-result {
+            text-align: center;
+            background: #141414;
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ============================================
+           TOP 10 COUNTDOWN
+           ============================================ */
+        #top10-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            z-index: 3000;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #top10-screen.active {
+            display: block !important;
+        }
+
+        .top10-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .top10-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .top10-badge {
+            display: inline-block;
+            background: #E50914;
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .top10-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .top10-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, #1a1a1a 0%, transparent 100%);
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 1.5rem;
+            align-items: center;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .top10-number {
+            font-size: 8rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 3px #E50914;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .top10-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .top10-reason {
+            flex: 1;
+            font-size: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           PUZZLE SCREEN
+           ============================================ */
+        #puzzle-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            z-index: 3000;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+            padding: 2rem;
+        }
+
+        #puzzle-screen.active {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .puzzle-container {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .puzzle-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .puzzle-subtitle {
+            color: #999;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: #000;
+            padding: 4px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            aspect-ratio: 1;
+        }
+
+        .puzzle-tile {
+            background-size: 300%;
+            background-position: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            aspect-ratio: 1;
+        }
+
+        .puzzle-tile:hover {
+            opacity: 0.8;
+            transform: scale(0.95);
+        }
+
+        .puzzle-tile.empty {
+            background: #1a1a1a;
+            cursor: default;
+        }
+
+        .puzzle-moves {
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .puzzle-success {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .puzzle-success h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ============================================
+           TIMELINE SCREEN
+           ============================================ */
+        #timeline-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            z-index: 3000;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #timeline-screen.active {
+            display: block !important;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-subtitle {
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 60px;
+            bottom: -30px;
+            width: 2px;
+            background: linear-gradient(180deg, #E50914, transparent);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-emoji {
+            font-size: 3rem;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-date {
+            color: #E50914;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-event-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: #999;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           COMING SOON SCREEN
+           ============================================ */
+        #coming-soon-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            z-index: 3000;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #coming-soon-screen.active {
+            display: block !important;
+        }
+
+        .coming-soon-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .coming-soon-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .coming-soon-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .coming-soon-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .coming-soon-card:hover {
+            border-color: #E50914;
+            transform: translateY(-5px);
+        }
+
+        .coming-soon-tag {
+            display: inline-block;
+            background: #E50914;
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .coming-soon-card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon-description {
+            color: #999;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           SCRATCH CARD SCREEN
+           ============================================ */
+        #scratch-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            z-index: 3000;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #scratch-screen.active {
+            display: block !important;
+        }
+
+        .scratch-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .scratch-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .scratch-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .scratch-subtitle {
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .scratch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .scratch-card {
+            position: relative;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 12px;
+            padding: 2rem;
+            min-height: 200px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .scratch-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #silver, #gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            transition: opacity 0.3s ease;
+        }
+
+        .scratch-overlay.scratched {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scratch-message {
+            color: #333;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        /* ============================================
+           ADVENTURE CHOICE SCREEN
+           ============================================ */
+        #adventure-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #141414;
+            z-index: 3000;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #adventure-screen.active {
+            display: block !important;
+        }
+
+        .adventure-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .adventure-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .adventure-question {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .adventure-description {
+            color: #999;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .adventure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .adventure-option {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 12px;
+            padding: 2rem;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .adventure-option:hover {
+            border-color: #E50914;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(229, 9, 20, 0.3);
+        }
+
+        .adventure-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .adventure-option-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .adventure-option-description {
+            color: #999;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .adventure-tagline {
+            color: #46d369;
+            font-weight: 700;
+        }
+
+        .adventure-choice-made {
+            background: linear-gradient(180deg, #1a1a2e 0%, #141414 30%, #141414 100%);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+            border: 2px solid #E50914;
+        }
+
+        .adventure-choice-made h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #E50914;
+            font-weight: 700;
+        }
+
+        .adventure-choice-made p {
+            color: #e5e5e5;
+        }
+
+        .adventure-choice-made .adventure-emoji-result {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .adventure-choice-made .adventure-match {
+            color: #46d369;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ============================================
+           CLOSE BUTTON (SHARED)
+           ============================================ */
+        .screen-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(20, 20, 20, 0.8);
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3001;
+            transition: all 0.3s ease;
+        }
+
+        .screen-close:hover {
+            background: #E50914;
+            transform: scale(1.1);
+        }
+
+        /* ============================================
            RESPONSIVE
            ============================================ */
         @media (max-width: 768px) {
@@ -802,6 +1728,19 @@
                 height: 120px;
             }
 
+            .password-container {
+                padding: 2rem 2rem;
+            }
+
+            .password-title {
+                font-size: 1.5rem;
+            }
+
+            .password-logo {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
             .splash-logo {
                 font-size: 2.5rem;
             }
@@ -832,13 +1771,92 @@
                 font-size: 1rem;
                 padding-left: 1rem;
             }
+
+            .music-toggle {
+                width: 45px;
+                height: 45px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+
+            .music-icon {
+                font-size: 1.3rem;
+            }
+
+            .top10-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .top10-number {
+                font-size: 5rem;
+                min-width: auto;
+            }
+
+            .top10-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .puzzle-grid {
+                max-width: 90vw;
+            }
+
+            .quiz-title {
+                font-size: 1.8rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Password Screen -->
+    <div id="password-screen">
+        <div class="password-logo">NETFLIX</div>
+        <div class="password-container">
+            <h2 class="password-title">Enter Password</h2>
+            <p class="password-hint">Hint: Your laptop password 💻</p>
+            <div class="password-input-group">
+                <input 
+                    type="password" 
+                    id="password-input" 
+                    class="password-input" 
+                    placeholder="Enter password"
+                    autocomplete="off"
+                />
+                <div class="password-error" id="password-error">Incorrect password. Try again!</div>
+            </div>
+            <button class="password-btn" onclick="checkPassword()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="background-music" loop preload="metadata">
+        <source src="music/romantic-song-clipped.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Netflix Ta-Dum Sound -->
+    <audio id="tadum-sound" preload="auto">
+        <source src="music/netflix-start.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button class="music-toggle" id="music-toggle" title="Toggle Music">
+        <span class="music-icon">🔇</span>
+    </button>
+
     <!-- Splash Screen -->
-    <div id="splash-screen">
-        <div class="splash-logo">GUNJANFLIX</div>
+    <div id="splash-screen" class="hidden">
+        <div class="splash-logo">NETFLIX</div>
+        <div style="position: absolute; bottom: 50px; color: rgba(255,255,255,0.5); font-size: 14px; animation: pulse 2s ease-in-out infinite;">
+            Made with ❤️ specially for you
+        </div>
     </div>
 
     <!-- Profile Selection Screen -->
@@ -851,7 +1869,7 @@
     <div id="main-screen">
         <!-- Navbar -->
         <nav class="navbar" id="navbar">
-            <div class="nav-logo" id="nav-logo"></div>
+            <div class="nav-logo" id="nav-logo" onclick="easterEggClick()"></div>
             <ul class="nav-links" id="nav-links"></ul>
         </nav>
 
@@ -890,7 +1908,6 @@
             <div class="modal-info">
                 <div class="modal-header">
                     <span class="modal-match" id="modal-match"></span>
-                    <span class="modal-date" id="modal-date"></span>
                 </div>
                 <h2 class="modal-title" id="modal-title"></h2>
                 <p class="modal-description" id="modal-description"></p>
@@ -901,10 +1918,10 @@
 
     <!-- Love Letter Screen -->
     <div id="letter-screen">
+        <button class="screen-close" onclick="closeLetter()">×</button>
         <div class="letter-container">
-            <button class="letter-close" onclick="closeLetter()">×</button>
             <div class="letter-netflix-badge">N</div>
-            <div class="letter-series-label">A GUNJANFLIX ORIGINAL</div>
+            <div class="letter-series-label">A NETFLIX ORIGINAL</div>
             <h1 class="letter-title" id="letter-title"></h1>
             <div class="letter-meta">
                 <span class="letter-match">100% Match</span>
@@ -921,19 +1938,358 @@
         </div>
     </div>
 
+    <!-- Quiz Screen -->
+    <div id="quiz-screen">
+        <button class="screen-close" onclick="closeQuiz()">×</button>
+        <div class="quiz-container" id="quiz-container"></div>
+    </div>
+
+    <!-- Top 10 Screen -->
+    <div id="top10-screen">
+        <button class="screen-close" onclick="closeTop10()">×</button>
+        <div class="top10-container" id="top10-container"></div>
+    </div>
+
+    <!-- Puzzle Screen -->
+    <div id="puzzle-screen">
+        <button class="screen-close" onclick="closePuzzle()">×</button>
+        <div class="puzzle-container" id="puzzle-container"></div>
+    </div>
+
+    <!-- Timeline Screen -->
+    <div id="timeline-screen">
+        <button class="screen-close" onclick="closeTimeline()">×</button>
+        <div class="timeline-container" id="timeline-container"></div>
+    </div>
+
+    <!-- Coming Soon Screen -->
+    <div id="coming-soon-screen">
+        <button class="screen-close" onclick="closeComingSoon()">×</button>
+        <div class="coming-soon-container" id="coming-soon-container"></div>
+    </div>
+
+    <!-- Scratch Card Screen - Removed per user request -->
+
+    <!-- Adventure Choice Screen -->
+    <div id="adventure-screen">
+        <button class="screen-close" onclick="closeAdventure()">×</button>
+        <div class="adventure-container" id="adventure-container"></div>
+    </div>
+
     <!-- Load configuration -->
     <script src="content.js"></script>
 
     <!-- Main JavaScript -->
     <script>
         // ============================================
+        // GLOBAL STATE
+        // ============================================
+        let easterEggClicks = 0;
+        const Konami = [];
+        const KonamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+
+        // ============================================
+        // CONFETTI SYSTEM
+        // ============================================
+        function createConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const confetti = [];
+            const colors = ['#E50914', '#FF1744', '#F50057', '#FF4081', '#FFD700', '#FFA500'];
+
+            for (let i = 0; i < 150; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * 150 + 10,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+                    tiltAngle: 0
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                confetti.forEach((c, i) => {
+                    ctx.beginPath();
+                    ctx.lineWidth = c.r / 2;
+                    ctx.strokeStyle = c.color;
+                    ctx.moveTo(c.x + c.tilt + c.r, c.y);
+                    ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r);
+                    ctx.stroke();
+
+                    c.tiltAngle += c.tiltAngleIncremental;
+                    c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+                    c.tilt = Math.sin(c.tiltAngle - i / 3) * 15;
+
+                    if (c.y > canvas.height) {
+                        confetti[i] = {
+                            x: Math.random() * canvas.width,
+                            y: -10,
+                            r: c.r,
+                            d: c.d,
+                            color: c.color,
+                            tilt: c.tilt,
+                            tiltAngleIncremental: c.tiltAngleIncremental,
+                            tiltAngle: c.tiltAngle
+                        };
+                    }
+                });
+
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+            setTimeout(() => {
+                canvas.style.display = 'none';
+            }, 5000);
+        }
+
+        function createHeartParticles(count = 20) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.textContent = ['❤️', '💕', '💖', '💗', '💓'][Math.floor(Math.random() * 5)];
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.bottom = '0';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // ============================================
+        // PASSWORD CHECK
+        // ============================================
+        const CORRECT_PASSWORD = 'shanu143';
+        
+        function checkPassword() {
+            const input = document.getElementById('password-input');
+            const error = document.getElementById('password-error');
+            const password = input.value;
+            
+            if (password === CORRECT_PASSWORD) {
+                console.log('✅ Password correct!');
+                
+                // Hide password screen
+                document.getElementById('password-screen').classList.add('hidden');
+                
+                // Show splash screen
+                document.getElementById('splash-screen').classList.remove('hidden');
+                
+                // Play Netflix ta-dum sound immediately (user interaction = allowed!)
+                playTadum();
+                
+                // Show profile screen after splash
+                setTimeout(() => {
+                    document.getElementById('splash-screen').classList.add('hidden');
+                    document.getElementById('profile-screen').classList.add('active');
+                }, 4000);
+            } else {
+                console.log('❌ Incorrect password');
+                
+                // Show error
+                input.classList.add('error');
+                error.classList.add('visible');
+                
+                // Clear input
+                input.value = '';
+                
+                // Remove error styling after animation
+                setTimeout(() => {
+                    input.classList.remove('error');
+                }, 500);
+                
+                // Hide error after 3 seconds
+                setTimeout(() => {
+                    error.classList.remove('visible');
+                }, 3000);
+            }
+        }
+        
+        // Allow Enter key to submit password
+        document.addEventListener('DOMContentLoaded', () => {
+            const passwordInput = document.getElementById('password-input');
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        checkPassword();
+                    }
+                });
+                
+                // Auto-focus password input
+                passwordInput.focus();
+            }
+        });
+
+        // ============================================
+        // SOUND & MUSIC
+        // ============================================
+        let musicStarted = false;
+        let tadumPlayed = false;
+        let musicPlaying = false;
+        
+        function playTadum() {
+            if (tadumPlayed) {
+                console.log('Ta-dum already played');
+                return;
+            }
+            
+            const tadumAudio = document.getElementById('tadum-sound');
+            if (!tadumAudio) {
+                console.error('Ta-dum audio element not found');
+                return;
+            }
+            
+            tadumAudio.volume = 0.7;
+            
+            // Play the sound (this will work because it's triggered by user click)
+            tadumAudio.play().then(() => {
+                tadumPlayed = true;
+                console.log('✅ Netflix Ta-Dum playing!');
+            }).catch(e => {
+                console.error('❌ Failed to play ta-dum:', e);
+            });
+        }
+        
+        function startMusic() {
+            if (!musicStarted) {
+                console.log('Attempting to start romantic music...');
+                
+                const music = document.getElementById('background-music');
+                music.volume = 0.3;
+                
+                const playPromise = music.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        musicStarted = true;
+                        musicPlaying = true;
+                        updateMusicButton();
+                        console.log('✅ Romantic music started (clipped version - no intro)');
+                    }).catch(e => {
+                        console.log('❌ Music autoplay blocked:', e.message);
+                        console.log('💡 Click the music button to start');
+                        // Show hint to enable music
+                        setTimeout(() => {
+                            showMusicHint();
+                        }, 1000);
+                    });
+                }
+            }
+        }
+        
+        function toggleMusic() {
+            const music = document.getElementById('background-music');
+            
+            if (!musicStarted) {
+                // First time - start music
+                startMusic();
+            } else {
+                // Toggle play/pause
+                if (musicPlaying) {
+                    music.pause();
+                    musicPlaying = false;
+                } else {
+                    music.play();
+                    musicPlaying = true;
+                }
+                updateMusicButton();
+            }
+        }
+        
+        function updateMusicButton() {
+            const button = document.getElementById('music-toggle');
+            const icon = button.querySelector('.music-icon');
+            
+            if (musicPlaying) {
+                icon.textContent = '🔊';
+                button.classList.add('playing');
+                button.title = 'Pause Music';
+            } else {
+                icon.textContent = '🔇';
+                button.classList.remove('playing');
+                button.title = 'Play Music';
+            }
+        }
+        
+        // Add a visible music control hint if blocked
+        function showMusicHint() {
+            if (document.getElementById('music-hint')) return; // Don't show multiple hints
+            
+            // Only show hint on main screen, not during splash/profile
+            if (!document.getElementById('main-screen').classList.contains('active')) {
+                return;
+            }
+            
+            const hint = document.createElement('div');
+            hint.id = 'music-hint';
+            hint.style.cssText = 'position: fixed; bottom: 90px; right: 20px; background: rgba(229, 9, 20, 0.9); color: white; padding: 15px 20px; border-radius: 8px; z-index: 10000; cursor: pointer; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); animation: fadeIn 0.5s ease;';
+            hint.innerHTML = '🎵 Click to enable music';
+            hint.onclick = () => {
+                toggleMusic();
+                hint.remove();
+            };
+            document.body.appendChild(hint);
+            
+            // Remove hint after 10 seconds
+            setTimeout(() => {
+                if (hint.parentElement) {
+                    hint.style.animation = 'fadeOut 0.5s ease';
+                    setTimeout(() => hint.remove(), 500);
+                }
+            }, 10000);
+        }
+
+        // ============================================
+        // EASTER EGGS
+        // ============================================
+        function easterEggClick() {
+            easterEggClicks++;
+            if (easterEggClicks === 5) {
+                createHeartParticles(30);
+                alert('💖 Secret Unlocked! You found the hidden heart shower! Every click is a heartbeat for us. 💖');
+                easterEggClicks = 0;
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            Konami.push(e.code);
+            if (Konami.length > KonamiCode.length) {
+                Konami.shift();
+            }
+            if (Konami.join(',') === KonamiCode.join(',')) {
+                createConfetti();
+                createHeartParticles(50);
+                alert('🎮 KONAMI CODE ACTIVATED! 🎮\n\nYou unlocked the ultimate love combo!\nEvery adventure with you is a high score! 💯💖');
+                Konami.length = 0;
+            }
+        });
+
+        // ============================================
         // INITIALIZATION
         // ============================================
         window.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Page loaded');
+            
+            // Set up music toggle button
+            document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+            
+            // Password screen is shown by default, no need to set up splash click handler
+            // The password check will handle playing the Netflix sound
+
             // Show profile screen after splash
             setTimeout(() => {
                 document.getElementById('profile-screen').classList.add('active');
-            }, 3000);
+            }, 4000);
 
             // Update splash logo with site name
             document.querySelector('.splash-logo').textContent = CONFIG.siteName.toUpperCase();
@@ -971,7 +2327,6 @@
                 avatar.className = 'profile-avatar';
                 
                 if (profile.image) {
-                    // URL-encode the path to handle spaces in filenames
                     const encodedImagePath = encodeURI(profile.image);
                     avatar.style.backgroundImage = `url(${encodedImagePath})`;
                     avatar.style.backgroundSize = 'cover';
@@ -993,6 +2348,14 @@
         function selectProfile(profile) {
             document.getElementById('profile-screen').classList.remove('active');
             document.getElementById('main-screen').classList.add('active');
+            
+            // Show music toggle button
+            document.getElementById('music-toggle').classList.add('visible');
+            
+            // Start romantic music after profile selection
+            setTimeout(() => {
+                startMusic();
+            }, 500);
         }
 
         // ============================================
@@ -1002,7 +2365,7 @@
             // Navbar logo
             document.getElementById('nav-logo').textContent = CONFIG.siteName;
 
-            // Hero section - use <img> tag for reliable image loading
+            // Hero section
             document.getElementById('hero-bg-img').src = CONTENT.hero.media;
             document.getElementById('hero-badge').textContent = CONTENT.hero.badge;
             document.getElementById('hero-title').textContent = CONTENT.hero.title;
@@ -1022,7 +2385,14 @@
             homeLi.appendChild(homeA);
             navLinks.appendChild(homeLi);
 
-            // Content categories
+            // Add interactive features to nav
+            addNavLink(navLinks, 'Quiz', openQuiz);
+            addNavLink(navLinks, 'Top 10', openTop10);
+            addNavLink(navLinks, 'Puzzle', openPuzzle);
+            addNavLink(navLinks, 'Coming Soon', openComingSoon);
+            addNavLink(navLinks, 'Choose Adventure', openAdventure);
+
+            // Content categories (don't add to nav - keep nav clean)
             const contentSection = document.getElementById('content-section');
             contentSection.innerHTML = '';
 
@@ -1032,18 +2402,7 @@
                 categoryDiv.className = 'category';
                 categoryDiv.id = categoryId;
 
-                // Add nav link for this category
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.href = '#' + categoryId;
-                // Strip emoji for cleaner nav label
-                a.textContent = category.name.replace(/[\u{1F000}-\u{1FFFF}]|[\u{2600}-\u{27BF}]|[\u{FE00}-\u{FEFF}]|[\u{1F900}-\u{1F9FF}]|[\u{200D}]|[\u{20E3}]|[\u{FE0F}]/gu, '').trim();
-                a.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    document.getElementById(categoryId).scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-                li.appendChild(a);
-                navLinks.appendChild(li);
+                // Don't add category links to navbar - keep it clean
 
                 const title = document.createElement('h2');
                 title.className = 'category-title';
@@ -1061,7 +2420,6 @@
                 container.className = 'cards-container';
 
                 category.items.forEach(item => {
-                    // Randomize match percentage between 90-100 once per item
                     if (!item._matchAssigned) {
                         item.match = (Math.floor(Math.random() * 11) + 90) + '%';
                         item._matchAssigned = true;
@@ -1077,30 +2435,24 @@
                         }
                     };
 
-                    // Use <img> tag - handles EXIF orientation, all formats, lazy loading
                     const img = document.createElement('img');
                     img.className = 'card-img';
                     img.loading = 'lazy';
                     img.alt = item.title;
 
                     if (item.thumbnail) {
-                        // Use explicit thumbnail if provided
                         img.src = item.thumbnail;
                     } else if (item.type === 'video') {
-                        // Auto-generate thumbnail from video
                         generateVideoThumbnail(item.media, img);
                     } else {
-                        // Use the photo directly
                         img.src = item.media;
                     }
                     card.appendChild(img);
 
-                    // Overlay for hover gradient
                     const overlay = document.createElement('div');
                     overlay.className = 'card-overlay';
                     card.appendChild(overlay);
 
-                    // Add play icon for videos
                     if (item.type === 'video') {
                         const playIcon = document.createElement('div');
                         playIcon.className = 'card-play-icon';
@@ -1134,6 +2486,19 @@
             });
         }
 
+        function addNavLink(container, text, clickHandler) {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#';
+            a.textContent = text;
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                clickHandler();
+            });
+            li.appendChild(a);
+            container.appendChild(li);
+        }
+
         function scrollCards(container, direction) {
             const scrollAmount = 320;
             container.scrollBy({
@@ -1145,8 +2510,6 @@
         // ============================================
         // AUTO VIDEO THUMBNAIL GENERATOR
         // ============================================
-        // Captures a frame from the video and sets it as the img src
-        // No manual thumbnail creation needed - just add your video!
         function generateVideoThumbnail(videoSrc, imgElement) {
             const video = document.createElement('video');
             video.crossOrigin = 'anonymous';
@@ -1155,36 +2518,30 @@
             video.src = videoSrc;
 
             video.addEventListener('loadedmetadata', () => {
-                // Seek to a random point in the first half of the video
                 const randomTime = Math.random() * (video.duration * 0.5);
-                video.currentTime = Math.max(0.5, randomTime); // at least 0.5s in
+                video.currentTime = Math.max(0.5, randomTime);
             });
 
             video.addEventListener('seeked', () => {
-                // Draw the frame to a canvas
                 const canvas = document.createElement('canvas');
                 canvas.width = video.videoWidth;
                 canvas.height = video.videoHeight;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-                // Convert canvas to image and set on the img element
                 try {
                     imgElement.src = canvas.toDataURL('image/jpeg', 0.8);
                 } catch (e) {
-                    // Fallback: show a gradient placeholder
                     imgElement.style.display = 'none';
                     imgElement.parentElement.style.background = 'linear-gradient(135deg, #E50914, #831010)';
                 }
 
-                // Clean up
                 video.pause();
                 video.removeAttribute('src');
                 video.load();
             });
 
             video.addEventListener('error', () => {
-                // Fallback: show a styled placeholder
                 imgElement.style.display = 'none';
                 imgElement.parentElement.style.background = 'linear-gradient(135deg, #E50914, #831010)';
             });
@@ -1198,24 +2555,20 @@
             const modalImage = document.getElementById('modal-image');
             const modalVideo = document.getElementById('modal-video');
             
-            // Show image or video based on type
             if (item.type === 'video') {
                 modalImage.style.display = 'none';
                 modalVideo.style.display = 'block';
                 const sources = modalVideo.querySelectorAll('source');
-                // URL-encode the media path to handle spaces
                 const encodedMediaPath = encodeURI(item.media);
                 sources.forEach(source => source.src = encodedMediaPath);
                 modalVideo.load();
             } else {
                 modalVideo.style.display = 'none';
                 modalImage.style.display = 'block';
-                // URL-encode the media path to handle spaces
                 modalImage.src = encodeURI(item.media);
             }
             
             document.getElementById('modal-match').textContent = `${item.match || '100%'} Match`;
-            document.getElementById('modal-date').textContent = item.date || '';
             document.getElementById('modal-title').textContent = item.title;
             document.getElementById('modal-description').textContent = item.description;
 
@@ -1245,16 +2598,15 @@
         // LOVE LETTER
         // ============================================
         function openLetter() {
+            createHeartParticles(15);
             const letterScreen = document.getElementById('letter-screen');
             document.getElementById('letter-title').textContent = CONTENT.letterForYou.title;
             document.getElementById('letter-message').textContent = CONTENT.letterForYou.message;
-            // Set dynamic Netflix-style metadata from config
             document.querySelector('.letter-series-label').textContent = 'A ' + CONFIG.siteName.toUpperCase() + ' ORIGINAL';
             document.querySelector('.letter-credits:nth-child(2)').innerHTML = 'Written, Directed & Produced by <strong>' + CONFIG.yourName + '</strong>';
             document.querySelector('.letter-credits:nth-child(3)').innerHTML = 'Starring <strong>' + CONFIG.partnerName + '</strong> & <strong>' + CONFIG.yourName + '</strong>';
             letterScreen.classList.add('active');
             document.body.style.overflow = 'hidden';
-            // Ensure letter scrolls to top so title "A Letter For You, Gunjan" is fully visible
             letterScreen.scrollTop = 0;
         }
 
@@ -1263,11 +2615,437 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Close modals on Escape key
+        // ============================================
+        // QUIZ
+        // ============================================
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let quizAnswers = [];
+
+        function openQuiz() {
+            console.log('Opening quiz...');
+            try {
+                currentQuestion = 0;
+                quizScore = 0;
+                quizAnswers = [];
+                document.getElementById('quiz-screen').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                renderQuiz();
+            } catch (e) {
+                console.error('Error opening quiz:', e);
+                alert('Error loading quiz: ' + e.message);
+            }
+        }
+
+        function closeQuiz() {
+            document.getElementById('quiz-screen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderQuiz() {
+            console.log('Rendering quiz, question:', currentQuestion);
+            const container = document.getElementById('quiz-container');
+            
+            if (!CONTENT.quiz || !CONTENT.quiz.questions) {
+                container.innerHTML = '<div style="color: white; padding: 2rem; text-align: center;"><h2>Quiz data not loaded!</h2><p>Please check content.js</p></div>';
+                return;
+            }
+            
+            if (currentQuestion >= CONTENT.quiz.questions.length) {
+                // Show results
+                const percentage = (quizScore / CONTENT.quiz.questions.length) * 100;
+                let resultMessage = CONTENT.quiz.results.okay;
+                if (percentage === 100) resultMessage = CONTENT.quiz.results.perfect;
+                else if (percentage >= 80) resultMessage = CONTENT.quiz.results.great;
+                else if (percentage >= 60) resultMessage = CONTENT.quiz.results.good;
+
+                container.innerHTML = `
+                    <div class="quiz-header">
+                        <div class="quiz-badge">N</div>
+                        <div class="quiz-subtitle">${CONTENT.quiz.subtitle}</div>
+                        <h1 class="quiz-title">${CONTENT.quiz.title}</h1>
+                    </div>
+                    <div class="quiz-result">
+                        <div class="result-score">${quizScore}/${CONTENT.quiz.questions.length}</div>
+                        <div class="result-message">${resultMessage}</div>
+                        <button class="quiz-btn" onclick="closeQuiz()">Back to Home</button>
+                    </div>
+                `;
+                createConfetti();
+                return;
+            }
+
+            const q = CONTENT.quiz.questions[currentQuestion];
+            container.innerHTML = `
+                <div class="quiz-header">
+                    <div class="quiz-badge">N</div>
+                    <div class="quiz-subtitle">${CONTENT.quiz.subtitle}</div>
+                    <h1 class="quiz-title">${CONTENT.quiz.title}</h1>
+                </div>
+                <div class="quiz-question">
+                    <div class="question-number">Question ${currentQuestion + 1} of ${CONTENT.quiz.questions.length}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="quiz-options" id="quiz-options">
+                        ${q.options.map((opt, i) => `
+                            <div class="quiz-option" onclick="selectQuizAnswer(${i})" data-index="${i}">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="quiz-buttons">
+                    <button class="quiz-btn" id="quiz-next-btn" onclick="nextQuestion()" disabled>Next</button>
+                </div>
+            `;
+        }
+
+        function selectQuizAnswer(index) {
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelector(`[data-index="${index}"]`).classList.add('selected');
+            document.getElementById('quiz-next-btn').disabled = false;
+            quizAnswers[currentQuestion] = index;
+        }
+
+        function nextQuestion() {
+            const q = CONTENT.quiz.questions[currentQuestion];
+            if (quizAnswers[currentQuestion] === q.correct) {
+                quizScore++;
+            }
+            currentQuestion++;
+            renderQuiz();
+        }
+
+        // ============================================
+        // TOP 10 COUNTDOWN
+        // ============================================
+        function openTop10() {
+            console.log('Opening Top 10...');
+            try {
+                document.getElementById('top10-screen').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                renderTop10();
+            } catch (e) {
+                console.error('Error opening Top 10:', e);
+                alert('Error loading Top 10: ' + e.message);
+            }
+        }
+
+        function closeTop10() {
+            document.getElementById('top10-screen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderTop10() {
+            console.log('Rendering Top 10...');
+            const container = document.getElementById('top10-container');
+            
+            if (!CONTENT.top10 || !CONTENT.top10.items) {
+                container.innerHTML = '<div style="color: white; padding: 2rem; text-align: center;"><h2>Top 10 data not loaded!</h2><p>Please check content.js</p></div>';
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="top10-header">
+                    <div class="top10-badge">TOP 10 IN MY HEART</div>
+                    <h1 class="top10-title">${CONTENT.top10.title}</h1>
+                </div>
+                ${CONTENT.top10.items.map((item, index) => `
+                    <div class="top10-item" style="animation-delay: ${index * 0.2}s">
+                        <div class="top10-number">${item.number}</div>
+                        <img src="${item.media}" class="top10-image" alt="Reason ${item.number}">
+                        <div class="top10-reason">${item.reason}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // ============================================
+        // PUZZLE
+        // ============================================
+        let puzzleState = [];
+        let puzzleMoves = 0;
+
+        function openPuzzle() {
+            console.log('Opening Puzzle...');
+            try {
+                document.getElementById('puzzle-screen').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                initPuzzle();
+            } catch (e) {
+                console.error('Error opening puzzle:', e);
+                alert('Error loading puzzle: ' + e.message);
+            }
+        }
+
+        function closePuzzle() {
+            document.getElementById('puzzle-screen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function initPuzzle() {
+            console.log('Initializing puzzle...');
+            
+            if (!CONTENT.puzzle || !CONTENT.puzzle.image) {
+                const container = document.getElementById('puzzle-container');
+                container.innerHTML = '<div style="color: white; padding: 2rem; text-align: center;"><h2>Puzzle data not loaded!</h2><p>Please check content.js</p></div>';
+                return;
+            }
+            
+            puzzleState = [0, 1, 2, 3, 4, 5, 6, 7, 8]; // 8 is empty
+            puzzleMoves = 0;
+            // Shuffle
+            for (let i = 0; i < 100; i++) {
+                const emptyIdx = puzzleState.indexOf(8);
+                const moves = getValidMoves(emptyIdx);
+                const randomMove = moves[Math.floor(Math.random() * moves.length)];
+                [puzzleState[emptyIdx], puzzleState[randomMove]] = [puzzleState[randomMove], puzzleState[emptyIdx]];
+            }
+            renderPuzzle();
+        }
+
+        function getValidMoves(emptyIdx) {
+            const moves = [];
+            if (emptyIdx % 3 > 0) moves.push(emptyIdx - 1); // left
+            if (emptyIdx % 3 < 2) moves.push(emptyIdx + 1); // right
+            if (emptyIdx >= 3) moves.push(emptyIdx - 3); // up
+            if (emptyIdx < 6) moves.push(emptyIdx + 3); // down
+            return moves;
+        }
+
+        function renderPuzzle() {
+            const container = document.getElementById('puzzle-container');
+            const isSolved = puzzleState.join('') === '012345678';
+
+            if (isSolved && puzzleMoves > 0) {
+                container.innerHTML = `
+                    <h1 class="puzzle-title">${CONTENT.puzzle.title}</h1>
+                    <p class="puzzle-subtitle">${CONTENT.puzzle.subtitle}</p>
+                    <div class="puzzle-grid">
+                        ${puzzleState.map((tile, i) => {
+                            if (tile === 8) return '<div class="puzzle-tile empty"></div>';
+                            const x = (tile % 3) * -100;
+                            const y = Math.floor(tile / 3) * -100;
+                            return `<div class="puzzle-tile" style="background-image: url('${CONTENT.puzzle.image}'); background-position: ${x}% ${y}%;"></div>`;
+                        }).join('')}
+                    </div>
+                    <div class="puzzle-success">
+                        <h3>🎉 Puzzle Complete! 🎉</h3>
+                        <p>${CONTENT.puzzle.successMessage}</p>
+                        <p>Completed in ${puzzleMoves} moves</p>
+                    </div>
+                `;
+                createConfetti();
+                createHeartParticles(30);
+                return;
+            }
+
+            container.innerHTML = `
+                <h1 class="puzzle-title">${CONTENT.puzzle.title}</h1>
+                <p class="puzzle-subtitle">${CONTENT.puzzle.subtitle}</p>
+                <div class="puzzle-grid">
+                    ${puzzleState.map((tile, i) => {
+                        if (tile === 8) return '<div class="puzzle-tile empty"></div>';
+                        const x = (tile % 3) * -100;
+                        const y = Math.floor(tile / 3) * -100;
+                        return `<div class="puzzle-tile" onclick="moveTile(${i})" style="background-image: url('${CONTENT.puzzle.image}'); background-position: ${x}% ${y}%;"></div>`;
+                    }).join('')}
+                </div>
+                <div class="puzzle-moves">Moves: ${puzzleMoves}</div>
+            `;
+        }
+
+        function moveTile(idx) {
+            const emptyIdx = puzzleState.indexOf(8);
+            const validMoves = getValidMoves(emptyIdx);
+            if (validMoves.includes(idx)) {
+                [puzzleState[emptyIdx], puzzleState[idx]] = [puzzleState[idx], puzzleState[emptyIdx]];
+                puzzleMoves++;
+                renderPuzzle();
+            }
+        }
+
+        // ============================================
+        // TIMELINE
+        // ============================================
+        function openTimeline() {
+            console.log('Opening Timeline...');
+            try {
+                document.getElementById('timeline-screen').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                renderTimeline();
+            } catch (e) {
+                console.error('Error opening timeline:', e);
+                alert('Error loading timeline: ' + e.message);
+            }
+        }
+
+        function closeTimeline() {
+            document.getElementById('timeline-screen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderTimeline() {
+            console.log('Rendering Timeline...');
+            const container = document.getElementById('timeline-container');
+            
+            if (!CONTENT.timeline) {
+                container.innerHTML = '<div style="color: white; padding: 2rem; text-align: center;"><h2>Timeline data not loaded!</h2><p>Please check content.js</p></div>';
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="timeline-header">
+                    <h1 class="timeline-title">Our Story So Far</h1>
+                    <p class="timeline-subtitle">A timeline of love, laughter, and everything in between</p>
+                </div>
+                ${CONTENT.timeline.map(event => `
+                    <div class="timeline-item">
+                        <div class="timeline-emoji">${event.emoji}</div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">${event.date}</div>
+                            <div class="timeline-event-title">${event.title}</div>
+                            <div class="timeline-description">${event.description}</div>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // ============================================
+        // COMING SOON
+        // ============================================
+        function openComingSoon() {
+            console.log('Opening Coming Soon...');
+            try {
+                document.getElementById('coming-soon-screen').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                renderComingSoon();
+            } catch (e) {
+                console.error('Error opening Coming Soon:', e);
+                alert('Error loading Coming Soon: ' + e.message);
+            }
+        }
+
+        function closeComingSoon() {
+            document.getElementById('coming-soon-screen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderComingSoon() {
+            console.log('Rendering Coming Soon...');
+            const container = document.getElementById('coming-soon-container');
+            
+            if (!CONTENT.comingSoon) {
+                container.innerHTML = '<div style="color: white; padding: 2rem; text-align: center;"><h2>Coming Soon data not loaded!</h2><p>Please check content.js</p></div>';
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="coming-soon-header">
+                    <h1 class="coming-soon-title">Coming Soon to Our Lives</h1>
+                </div>
+                <div class="coming-soon-grid">
+                    ${CONTENT.comingSoon.map(item => `
+                        <div class="coming-soon-card">
+                            <span class="coming-soon-tag">${item.tag}</span>
+                            <h3 class="coming-soon-card-title">${item.title}</h3>
+                            <p class="coming-soon-description">${item.description}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Scratch cards feature removed per user request
+
+        // ============================================
+        // ADVENTURE CHOICE
+        // ============================================
+        let adventureChosen = false;
+
+        function openAdventure() {
+            console.log('Opening Adventure Choice...');
+            try {
+                adventureChosen = false;
+                document.getElementById('adventure-screen').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                renderAdventure();
+            } catch (e) {
+                console.error('Error opening Adventure Choice:', e);
+                alert('Error loading Adventure Choice: ' + e.message);
+            }
+        }
+
+        function closeAdventure() {
+            document.getElementById('adventure-screen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderAdventure() {
+            console.log('Rendering Adventure Choice...');
+            const container = document.getElementById('adventure-container');
+            
+            if (!CONTENT.chooseAdventure) {
+                container.innerHTML = '<div style="color: white; padding: 2rem; text-align: center;"><h2>Adventure Choice data not loaded!</h2><p>Please check content.js</p></div>';
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="adventure-header">
+                    <h1 class="adventure-question">${CONTENT.chooseAdventure.question}</h1>
+                    <p class="adventure-description">${CONTENT.chooseAdventure.description}</p>
+                </div>
+                <div class="adventure-grid">
+                    ${CONTENT.chooseAdventure.options.map((opt, i) => `
+                        <div class="adventure-option" onclick="chooseAdventure(${i}, '${opt.title}')">
+                            <div class="adventure-emoji">${opt.emoji}</div>
+                            <h3 class="adventure-option-title">${opt.title}</h3>
+                            <p class="adventure-option-description">${opt.description}</p>
+                            <p class="adventure-tagline">${opt.tagline}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="adventure-result"></div>
+            `;
+        }
+
+        function chooseAdventure(index, title) {
+            if (adventureChosen) return; // Only allow one selection
+            adventureChosen = true;
+            
+            const emoji = CONTENT.chooseAdventure.options[index].emoji;
+            const resultDiv = document.getElementById('adventure-result');
+            resultDiv.innerHTML = `
+                <div class="adventure-choice-made">
+                    <div class="adventure-emoji-result">${emoji}</div>
+                    <div class="adventure-match">100% Match</div>
+                    <h3>Perfect Choice!</h3>
+                    <p style="font-size: 1.3rem; line-height: 1.8;">You chose <strong>${title}</strong>! Let's make it happen soon. Every adventure with you is my favorite story. 💖</p>
+                    <p style="color: #999; margin-top: 1rem; font-size: 0.9rem;">🎬 Coming Soon to Our Lives</p>
+                </div>
+            `;
+            createHeartParticles(20);
+            
+            // Disable other options
+            document.querySelectorAll('.adventure-option').forEach(opt => {
+                opt.style.opacity = '0.5';
+                opt.style.pointerEvents = 'none';
+            });
+        }
+
+        // ============================================
+        // CLOSE MODALS ON ESCAPE KEY
+        // ============================================
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeDetail();
                 closeLetter();
+                closeQuiz();
+                closeTop10();
+                closePuzzle();
+                closeTimeline();
+                closeComingSoon();
+                closeAdventure();
             }
         });
     </script>
