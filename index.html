@@ -1231,7 +1231,7 @@
 
         .puzzle-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 4px;
             background: #000;
             padding: 4px;
@@ -1242,7 +1242,7 @@
         }
 
         .puzzle-tile {
-            background-size: 300%;
+            background-size: 200%;
             background-position: center;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -1266,15 +1266,17 @@
         }
 
         .puzzle-success {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: #141414;
             padding: 2rem;
             border-radius: 12px;
             margin-top: 2rem;
+            border: 2px solid #E50914;
         }
 
         .puzzle-success h3 {
             font-size: 2rem;
             margin-bottom: 1rem;
+            color: #E50914;
         }
 
         /* ============================================
@@ -2791,11 +2793,11 @@
                 return;
             }
             
-            puzzleState = [0, 1, 2, 3, 4, 5, 6, 7, 8]; // 8 is empty
+            puzzleState = [0, 1, 2, 3]; // 2x2 puzzle, 3 is empty
             puzzleMoves = 0;
-            // Shuffle
-            for (let i = 0; i < 100; i++) {
-                const emptyIdx = puzzleState.indexOf(8);
+            // Shuffle - fewer moves for easier puzzle
+            for (let i = 0; i < 20; i++) {
+                const emptyIdx = puzzleState.indexOf(3);
                 const moves = getValidMoves(emptyIdx);
                 const randomMove = moves[Math.floor(Math.random() * moves.length)];
                 [puzzleState[emptyIdx], puzzleState[randomMove]] = [puzzleState[randomMove], puzzleState[emptyIdx]];
@@ -2805,16 +2807,16 @@
 
         function getValidMoves(emptyIdx) {
             const moves = [];
-            if (emptyIdx % 3 > 0) moves.push(emptyIdx - 1); // left
-            if (emptyIdx % 3 < 2) moves.push(emptyIdx + 1); // right
-            if (emptyIdx >= 3) moves.push(emptyIdx - 3); // up
-            if (emptyIdx < 6) moves.push(emptyIdx + 3); // down
+            if (emptyIdx % 2 > 0) moves.push(emptyIdx - 1); // left
+            if (emptyIdx % 2 < 1) moves.push(emptyIdx + 1); // right
+            if (emptyIdx >= 2) moves.push(emptyIdx - 2); // up
+            if (emptyIdx < 2) moves.push(emptyIdx + 2); // down
             return moves;
         }
 
         function renderPuzzle() {
             const container = document.getElementById('puzzle-container');
-            const isSolved = puzzleState.join('') === '012345678';
+            const isSolved = puzzleState.join('') === '0123';
 
             if (isSolved && puzzleMoves > 0) {
                 container.innerHTML = `
@@ -2822,10 +2824,10 @@
                     <p class="puzzle-subtitle">${CONTENT.puzzle.subtitle}</p>
                     <div class="puzzle-grid">
                         ${puzzleState.map((tile, i) => {
-                            if (tile === 8) return '<div class="puzzle-tile empty"></div>';
-                            const x = (tile % 3) * -100;
-                            const y = Math.floor(tile / 3) * -100;
-                            return `<div class="puzzle-tile" style="background-image: url('${CONTENT.puzzle.image}'); background-position: ${x}% ${y}%;"></div>`;
+                            if (tile === 3) return '<div class="puzzle-tile empty"></div>';
+                            const x = (tile % 2) * -100;
+                            const y = Math.floor(tile / 2) * -100;
+                            return `<div class="puzzle-tile" style="background-image: url('${CONTENT.puzzle.image}'); background-position: ${x}% ${y}%; background-size: 200% 200%;"></div>`;
                         }).join('')}
                     </div>
                     <div class="puzzle-success">
@@ -2844,10 +2846,10 @@
                 <p class="puzzle-subtitle">${CONTENT.puzzle.subtitle}</p>
                 <div class="puzzle-grid">
                     ${puzzleState.map((tile, i) => {
-                        if (tile === 8) return '<div class="puzzle-tile empty"></div>';
-                        const x = (tile % 3) * -100;
-                        const y = Math.floor(tile / 3) * -100;
-                        return `<div class="puzzle-tile" onclick="moveTile(${i})" style="background-image: url('${CONTENT.puzzle.image}'); background-position: ${x}% ${y}%;"></div>`;
+                        if (tile === 3) return '<div class="puzzle-tile empty"></div>';
+                        const x = (tile % 2) * -100;
+                        const y = Math.floor(tile / 2) * -100;
+                        return `<div class="puzzle-tile" onclick="moveTile(${i})" style="background-image: url('${CONTENT.puzzle.image}'); background-position: ${x}% ${y}%; background-size: 200% 200%;"></div>`;
                     }).join('')}
                 </div>
                 <div class="puzzle-moves">Moves: ${puzzleMoves}</div>
@@ -2855,7 +2857,7 @@
         }
 
         function moveTile(idx) {
-            const emptyIdx = puzzleState.indexOf(8);
+            const emptyIdx = puzzleState.indexOf(3); // 3 is the empty tile in 2x2 puzzle
             const validMoves = getValidMoves(emptyIdx);
             if (validMoves.includes(idx)) {
                 [puzzleState[emptyIdx], puzzleState[idx]] = [puzzleState[idx], puzzleState[emptyIdx]];

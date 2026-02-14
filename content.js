@@ -605,7 +605,7 @@ const CONTENT = {
 
     // ============================================
     {
-      name: "A plea to be Forever With You 💍",
+      name: "A plea to be forever with you 💍",
       items: [
         {
           title: "A Letter For You",
@@ -622,12 +622,12 @@ const CONTENT = {
   ],
 
   // ============================================
-  // PUZZLE (3x3 sliding puzzle)
+  // PUZZLE (2x2 sliding puzzle - easier!)
   // ============================================
   puzzle: {
-    image: "photos/Beach-Sunset.jpg",
+    image: "photos/date-night-1.jpg",
     title: "Complete Our Memory",
-    subtitle: "Slide the tiles to reveal our adventure photo!",
+    subtitle: "Slide the tiles to reveal our special moment!",
     successMessage: "You did it! Every piece of our story fits perfectly together ❤️"
   },
 
